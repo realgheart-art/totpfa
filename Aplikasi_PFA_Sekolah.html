@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bantuan Psikologi Awal (PFA) — Panduan Sekolah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE6; --bg2:#ECE4D6;
+  --surface:#FFFFFF; --surface2:#FBF7EF;
+  --primary:#1F6F78; --primary-dk:#134B51; --primary-soft:#D7E8E9;
+  --accent:#C9892F; --accent-soft:#F3E2C6;
+  --ink:#2B2A26; --muted:#736E63; --line:#E2D9C9;
+  --danger:#B2453B; --danger-soft:#F6E1DD;
+  --ok:#3E8E5A; --ok-soft:#E0EFE2;
+  --radius:20px; --radius-sm:13px;
+  --shadow:0 10px 30px -16px rgba(40,35,25,.45);
+  --shadow-lg:0 24px 60px -28px rgba(40,35,25,.55);
+  --maxw:1000px;
+  --display:'Fraunces',Georgia,serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --fs-base:16.5px;
+}
+[data-mode="menengah"]{
+  --bg:#EEF2EC; --bg2:#E3EBE0;
+  --primary:#157A6E; --primary-dk:#0E4F47; --primary-soft:#D2E9E2;
+  --accent:#EE7A53; --accent-soft:#FBE0D5;
+  --line:#DCE4D7;
+}
+[data-mode="rendah"]{
+  --bg:#FFF7EC; --bg2:#FFEFD8;
+  --surface:#FFFFFF; --surface2:#FFF9F0;
+  --primary:#2BA08E; --primary-dk:#1C7568; --primary-soft:#CFEFE8;
+  --accent:#FFA62B; --accent-soft:#FFE6BD;
+  --danger:#E25C4B; --danger-soft:#FFE0DA;
+  --ink:#3A332B; --muted:#8A8276; --line:#FBE5C7;
+  --radius:28px; --radius-sm:20px;
+  --fs-base:18.5px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); font-size:var(--fs-base); color:var(--ink);
+  line-height:1.62; -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 600px at 12% -8%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(900px 500px at 110% 4%, var(--accent-soft), transparent 55%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  background-attachment:fixed; min-height:100vh;
+  transition:background .5s ease, color .3s ease;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+
+/* HEADER */
+header.top{position:sticky;top:0;z-index:40;
+  backdrop-filter:saturate(140%) blur(10px);
+  background:linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.55));
+  border-bottom:1px solid var(--line);}
+.topbar{display:flex;align-items:center;gap:14px;justify-content:space-between;
+  padding:13px 18px;max-width:var(--maxw);margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:42px;height:42px;border-radius:13px;flex:0 0 auto;
+  background:linear-gradient(150deg,var(--primary),var(--primary-dk));
+  display:grid;place-items:center;color:#fff;font-family:var(--display);
+  font-weight:800;font-size:20px;box-shadow:var(--shadow)}
+.brand h1{font-family:var(--display);font-weight:600;font-size:1.18rem;line-height:1.05;color:var(--primary-dk)}
+.brand p{font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.modes{display:flex;gap:6px;background:var(--surface2);padding:5px;border-radius:14px;border:1px solid var(--line)}
+.mode-btn{border:0;background:transparent;font-family:var(--body);font-weight:600;
+  font-size:.83rem;color:var(--muted);padding:8px 13px;border-radius:10px;cursor:pointer;
+  display:flex;align-items:center;gap:7px;transition:.2s;white-space:nowrap}
+.mode-btn .em{font-size:1.05rem}
+.mode-btn:hover{color:var(--primary-dk)}
+.mode-btn.active{background:var(--primary);color:#fff;box-shadow:var(--shadow)}
+
+/* NAV */
+nav.sections{position:sticky;top:64px;z-index:30;margin-top:0;
+  background:transparent;}
+.navscroll{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;max-width:var(--maxw);margin:0 auto;
+  scrollbar-width:none}
+.navscroll::-webkit-scrollbar{display:none}
+.nav-pill{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);
+  color:var(--muted);font-weight:600;font-size:.82rem;padding:8px 15px;border-radius:999px;
+  cursor:pointer;transition:.2s;font-family:var(--body)}
+.nav-pill:hover{border-color:var(--primary)}
+.nav-pill.active{background:var(--primary-dk);color:#fff;border-color:var(--primary-dk)}
+
+/* HERO */
+.hero{margin:20px 0 8px;padding:30px 28px;border-radius:var(--radius);
+  background:linear-gradient(140deg,var(--primary),var(--primary-dk));color:#fff;
+  position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), transparent 70%)}
+.hero .eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:700}
+.hero h2{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1.08;margin:8px 0 10px;max-width:640px}
+.hero p{max-width:620px;opacity:.94;font-size:1rem}
+.hero .three-l{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hero .three-l span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:7px 14px;border-radius:999px;font-weight:700;font-size:.82rem;backdrop-filter:blur(4px)}
+
+/* SECTION + CARDS */
+main{padding-bottom:90px}
+.screen{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-head{margin:26px 0 12px}
+.sec-head .kicker{color:var(--accent);font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.sec-head h3{font-family:var(--display);font-weight:600;font-size:1.6rem;color:var(--primary-dk);line-height:1.1;margin-top:3px}
+.sec-head p.lede{color:var(--muted);max-width:680px;margin-top:6px}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:720px){.g2,.g3{grid-template-columns:1fr}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);transition:.25s}
+.card.soft{background:var(--surface2)}
+.card h4{font-family:var(--display);font-weight:600;font-size:1.18rem;color:var(--primary-dk);
+  display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.card .ic{font-size:1.5rem;line-height:1}
+.card p{color:var(--ink)}
+.card ul{list-style:none;margin-top:8px}
+.card ul li{position:relative;padding-left:24px;margin:7px 0;color:var(--ink)}
+.card ul li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;
+  background:var(--primary)}
+
+/* expandable 3L */
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}
+.acc-head{display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;user-select:none}
+.acc-num{width:52px;height:52px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;
+  font-family:var(--display);font-weight:800;font-size:1.4rem;color:#fff;
+  background:linear-gradient(145deg,var(--primary),var(--primary-dk));box-shadow:var(--shadow)}
+.acc-head h4{font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--primary-dk);flex:1}
+.acc-head .sub{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);font-weight:500}
+.acc-tog{font-size:1.5rem;color:var(--accent);transition:.3s}
+.acc.open .acc-tog{transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.acc-body-inner{padding:0 24px 22px 90px}
+.acc-body-inner ul{list-style:none}
+.acc-body-inner li{position:relative;padding-left:24px;margin:9px 0}
+.acc-body-inner li::before{content:"→";position:absolute;left:0;color:var(--accent);font-weight:800}
+@media(max-width:560px){.acc-body-inner{padding:0 22px 22px 22px}}
+
+/* tables / two-col say-dont */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border-radius:var(--radius);padding:18px;border:1px solid var(--line)}
+.cmp .yes{background:var(--ok-soft);border-color:#bfe0c6}
+.cmp .no{background:var(--danger-soft);border-color:#eccac4}
+.cmp .col h5{font-weight:800;font-size:.95rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.cmp .yes h5{color:var(--ok)} .cmp .no h5{color:var(--danger)}
+.cmp .col p{padding:9px 0;border-top:1px dashed rgba(0,0,0,.09);font-size:.95rem}
+.cmp .col p:first-of-type{border-top:0}
+
+/* reaction toggle */
+.toggle-row{display:flex;gap:8px;margin-bottom:14px}
+.toggle-row button{flex:1;border:1px solid var(--line);background:var(--surface);padding:11px;
+  border-radius:13px;font-family:var(--body);font-weight:700;cursor:pointer;color:var(--muted);transition:.2s}
+.toggle-row button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.rxn{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.rxn .rh{background:var(--primary);color:#fff;font-weight:700;padding:12px 16px;font-size:.9rem}
+.rxn .rc{padding:13px 16px;border-top:1px solid var(--line);background:var(--surface);font-size:.95rem}
+.rxn .rc:nth-child(4n+3),.rxn .rc:nth-child(4n+4){background:var(--surface2)}
+
+/* danger callout */
+.alert{border-radius:var(--radius);padding:22px 24px;border-left:8px solid var(--danger);
+  background:var(--danger-soft);box-shadow:var(--shadow)}
+.alert h4{color:var(--danger);font-family:var(--display);font-weight:600;font-size:1.25rem;margin-bottom:8px}
+.alert ol{margin:8px 0 0 20px}.alert ol li{margin:7px 0}
+.note{border-radius:var(--radius);padding:18px 22px;border-left:8px solid var(--primary);
+  background:var(--primary-soft);box-shadow:var(--shadow)}
+.note strong{color:var(--primary-dk)}
+
+/* breathing widget */
+.breath{display:grid;place-items:center;gap:18px;padding:30px 18px;text-align:center}
+.breath-stage{width:230px;height:230px;display:grid;place-items:center;position:relative}
+.breath-circle{width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff8, transparent 60%), linear-gradient(145deg,var(--primary),var(--primary-dk));
+  box-shadow:0 20px 50px -18px var(--primary);transition:transform 4s cubic-bezier(.4,0,.4,1);}
+.breath-circle.inhale{transform:scale(1.7)}
+.breath-circle.exhale{transform:scale(1)}
+.breath-ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--primary);opacity:.35}
+.breath-word{font-family:var(--display);font-size:1.6rem;color:var(--primary-dk);min-height:1.6em}
+.breath-count{font-size:2.4rem;font-weight:800;color:var(--accent);font-family:var(--display)}
+.btn{border:0;cursor:pointer;font-family:var(--body);font-weight:700;border-radius:13px;
+  padding:13px 26px;font-size:1rem;background:var(--primary);color:#fff;box-shadow:var(--shadow);transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--surface);color:var(--primary-dk);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:var(--danger)}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* grounding 54321 */
+.ground{display:grid;gap:10px}
+.ground .step{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:14px 16px;box-shadow:var(--shadow)}
+.ground .step .n{width:40px;height:40px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  font-weight:800;color:#fff;background:var(--accent);font-family:var(--display)}
+
+/* scenarios */
+.scn{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
+  box-shadow:var(--shadow);margin-bottom:14px}
+.scn .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);padding:4px 11px;border-radius:999px;margin-bottom:10px}
+.scn h4{font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--primary-dk);margin-bottom:6px}
+.scn .reveal{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;display:none}
+.scn.open .reveal{display:block;animation:fade .35s ease both}
+.scn .reveal h5{color:var(--primary);font-weight:800;margin:10px 0 4px;font-size:.92rem}
+.scn .reveal ul{list-style:none}.scn .reveal li{position:relative;padding-left:22px;margin:5px 0}
+.scn .reveal li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+
+/* quiz */
+.quiz-q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  box-shadow:var(--shadow);margin-bottom:14px}
+.quiz-q .qn{font-weight:700;margin-bottom:14px;font-size:1.05rem}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface2);
+  border-radius:13px;padding:13px 16px;margin:8px 0;cursor:pointer;font-family:var(--body);font-size:.97rem;transition:.18s}
+.opt:hover{border-color:var(--primary)}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.opt:disabled{cursor:default}
+.qfb{margin-top:10px;font-size:.92rem;color:var(--muted);display:none}
+.qfb.show{display:block}
+.score{text-align:center;padding:26px;border-radius:var(--radius);background:var(--primary-soft);box-shadow:var(--shadow)}
+.score .big{font-family:var(--display);font-size:3rem;color:var(--primary-dk);font-weight:800}
+
+/* feelings (rendah) */
+.feel-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:620px){.feel-grid{grid-template-columns:repeat(2,1fr)}}
+.feel{border:2px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px 10px;
+  cursor:pointer;text-align:center;transition:.2s;box-shadow:var(--shadow)}
+.feel:hover{transform:translateY(-4px);border-color:var(--accent)}
+.feel.sel{border-color:var(--primary);background:var(--primary-soft)}
+.feel .e{font-size:2.6rem;display:block}
+.feel .l{font-weight:800;margin-top:6px;color:var(--primary-dk)}
+.feel-out{margin-top:16px;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);
+  padding:22px;box-shadow:var(--shadow);display:none}
+.feel-out.show{display:block;animation:fade .4s ease both}
+.feel-out .e{font-size:3rem}
+.feel-out h4{font-family:var(--display);color:var(--primary-dk);font-size:1.4rem;margin:6px 0}
+
+/* big simple steps (rendah) */
+.bigsteps{display:grid;gap:14px}
+.bigstep{display:flex;gap:18px;align-items:center;background:var(--surface);border:2px solid var(--line);
+  border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+.bigstep .e{font-size:2.8rem;flex:0 0 auto}
+.bigstep h4{font-family:var(--display);font-size:1.25rem;color:var(--primary-dk);margin-bottom:2px}
+.bigstep p{font-size:1.02rem}
+
+/* helplines */
+.help-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:640px){.help-grid{grid-template-columns:1fr}}
+.help{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:.2s}
+.help:hover{transform:translateY(-3px);border-color:var(--primary)}
+.help.urgent{border-color:var(--danger);background:var(--danger-soft)}
+.help .nm{font-weight:800;color:var(--primary-dk)}
+.help .nm small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;margin-top:2px}
+.help .num{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--primary);letter-spacing:.02em}
+.help.urgent .num{color:var(--danger)}
+.help .tap{font-size:.74rem;color:var(--accent);font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:4px}
+
+/* SOS floating + modal */
+.sos{position:fixed;right:18px;bottom:18px;z-index:60;border:0;cursor:pointer;border-radius:999px;
+  background:var(--danger);color:#fff;font-family:var(--body);font-weight:800;padding:15px 22px;
+  box-shadow:0 16px 40px -12px rgba(178,69,59,.8);display:flex;align-items:center;gap:9px;font-size:1rem;
+  animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 16px 40px -12px rgba(178,69,59,.7)}50%{box-shadow:0 16px 48px -8px rgba(178,69,59,.95)}}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(30,25,18,.55);display:none;
+  align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(3px)}
+.modal.show{display:flex;animation:fade .25s ease both}
+.modal-box{background:var(--bg);width:100%;max-width:var(--maxw);border-radius:24px 24px 0 0;
+  padding:24px 20px 30px;max-height:88vh;overflow:auto;box-shadow:var(--shadow-lg)}
+@media(min-width:760px){.modal{align-items:center}.modal-box{border-radius:24px;max-height:84vh}}
+.modal-box h3{font-family:var(--display);font-weight:600;font-size:1.5rem;color:var(--danger);margin-bottom:4px}
+.modal-grip{width:46px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px 18px 40px}
+footer b{color:var(--primary-dk)}
+.disc{max-width:640px;margin:6px auto 0;font-size:.76rem;opacity:.9}
+.hidden{display:none!important}
+</style>
+</head>
+<body data-mode="guru">
+
+<header class="top">
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">PFA</div>
+      <div>
+        <h1>Bantuan Psikologi Awal</h1>
+        <p>Panduan Sekolah · JPN Kedah</p>
+      </div>
+    </div>
+    <div class="modes" role="tablist" aria-label="Pilih pengguna">
+      <button class="mode-btn active" data-set="guru"><span class="em">🧑‍🏫</span>Guru</button>
+      <button class="mode-btn" data-set="menengah"><span class="em">🎒</span>Menengah</button>
+      <button class="mode-btn" data-set="rendah"><span class="em">🧒</span>Rendah</button>
+    </div>
+  </div>
+</header>
+
+<nav class="sections"><div class="navscroll" id="nav"></div></nav>
+
+<main class="wrap"><div id="app"></div></main>
+
+<button class="sos" id="sosBtn">☎ Bantuan Segera</button>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-grip"></div>
+    <h3>Perlukan bantuan sekarang?</h3>
+    <p style="color:var(--muted);margin-bottom:14px">Jika ada nyawa dalam bahaya, terus dail <b>999</b>. Untuk sokongan emosi & krisis, hubungi talian di bawah — tekan untuk dail.</p>
+    <div class="alert" style="margin-bottom:16px">
+      <h4>Jika seseorang mungkin mahu mencederakan diri</h4>
+      <ol>
+        <li>Jangan tinggalkan mereka keseorangan.</li>
+        <li>Bercakap dengan tenang; ambil serius apa yang mereka kata.</li>
+        <li>Jauhkan apa-apa yang boleh memudaratkan.</li>
+        <li>Beritahu orang dewasa dipercayai / kaunselor SEGERA, dan dail talian bantuan.</li>
+      </ol>
+    </div>
+    <div class="help-grid" id="modalHelp"></div>
+    <div class="btn-row" style="margin-top:18px"><button class="btn ghost" id="closeModal">Tutup</button></div>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p>Dibina oleh <b>Cikgu Shahril</b> · Jabatan Pendidikan Negeri Kedah</p>
+  <p class="disc">Berasaskan model “Look, Listen, Link” (WHO). PFA ialah sokongan awal, bukan pengganti kaunseling profesional atau rawatan perubatan. Rujuk Guru Bimbingan & Kaunseling (GBK), Pegawai Psikologi, atau perkhidmatan kesihatan untuk kes serius.</p>
+</footer>
+
+<script>
+/* ---------------- DATA ---------------- */
+const HELP = [
+  {nm:"Talian Kecemasan", sub:"Polis · Ambulans · Bomba", num:"999", tel:"999", urgent:true},
+  {nm:"Talian HEAL (KKM)", sub:"Krisis kesihatan mental · tele-kaunseling", num:"15555", tel:"15555", urgent:true},
+  {nm:"Talian Kasih (KPWKM)", sub:"24 jam · penderaan, perlindungan, sokongan emosi", num:"15999", tel:"15999"},
+  {nm:"Buddy Bear Childline", sub:"Khas kanak-kanak & remaja · pengendali terlatih", num:"1-800-18-2327", tel:"1800182327"},
+  {nm:"Befrienders KL", sub:"24 jam · sokongan emosi tanpa menghukum", num:"03-7627 2929", tel:"0376272929"},
+  {nm:"MIASA", sub:"NGO kesihatan mental · WhatsApp 010-294 5722", num:"1-800-22-5757", tel:"1800225757"},
+];
+
+const HERO = {
+  guru:{eyebrow:"Untuk Guru & Pegawai", h:"Pertolongan cemas untuk emosi — sebelum bantuan pakar tiba.",
+    p:"Anda sering menjadi orang dewasa pertama yang berdepan murid yang terkesan. Panduan 3L ini membantu anda bertindak dengan tenang, selamat, dan tidak memudaratkan."},
+  menengah:{eyebrow:"Untuk Murid Sekolah Menengah", h:"Kawan kamu susah hati? Kamu boleh jadi pelindung pertama.",
+    p:"Kamu tak perlu jadi pakar. Cukup dengan memerhati, mendengar, dan membawa kawan jumpa orang dewasa yang boleh tolong."},
+  rendah:{eyebrow:"Untuk Murid Sekolah Rendah", h:"Setiap perasaan itu okey. Kita belajar cara rasa lebih baik.",
+    p:"Kalau kamu sedih, takut, atau marah — itu normal. Mari belajar cara tenangkan diri dan siapa boleh kita beritahu."}
+};
+
+/* sections per mode: {id, label, render fn name} */
+const SECTIONS = {
+  guru:[
+    {id:"asas",label:"Asas PFA"},
+    {id:"model",label:"Model 3L"},
+    {id:"reaksi",label:"Reaksi Murid"},
+    {id:"cakap",label:"Cara Bercakap"},
+    {id:"kritikal",label:"Kes Kritikal"},
+    {id:"tenang",label:"Teknik Tenang"},
+    {id:"senario",label:"Senario"},
+    {id:"kuiz",label:"Kuiz Diri"},
+    {id:"talian",label:"Rujukan & Talian"},
+    {id:"jagadiri",label:"Jaga Diri"},
+  ],
+  menengah:[
+    {id:"apaitu",label:"Apa itu PFA?"},
+    {id:"tolong",label:"Tolong Kawan"},
+    {id:"diri",label:"Kalau Kamu Tak Okey"},
+    {id:"cakap",label:"Cara Bercakap"},
+    {id:"tenang",label:"Tenangkan Diri"},
+    {id:"bahaya",label:"Tanda Bahaya"},
+    {id:"talian",label:"Siapa Boleh Tolong"},
+  ],
+  rendah:[
+    {id:"perasaan",label:"Perasaan Saya"},
+    {id:"sedih",label:"Kalau Saya Sedih"},
+    {id:"tolong",label:"Tolong Kawan"},
+    {id:"nafas",label:"Cara Bernafas"},
+    {id:"beritahu",label:"Beritahu Siapa"},
+  ]
+};
+
+/* ---------- helpers ---------- */
+const el = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild;};
+function secHead(kicker,title,lede){return `<div class="sec-head"><div class="kicker">${kicker}</div><h3>${title}</h3>${lede?`<p class="lede">${lede}</p>`:''}</div>`;}
+function helpCard(h){return `<a class="help ${h.urgent?'urgent':''}" href="tel:${h.tel}"><span class="nm">${h.nm}<small>${h.sub}</small></span><span class="num">${h.num}</span><span class="tap">Tekan untuk dail ↗</span></a>`;}
+
+/* ---------------- RENDERERS ---------------- */
+const R = {};
+
+/* ===== GURU ===== */
+R.asas = ()=>`
+${secHead("Asas","Apa itu Psychological First Aid?","PFA ialah respons membantu yang berperikemanusiaan kepada seseorang yang sedang menderita dan mungkin memerlukan sokongan. Ia membantu murid rasa selamat, tenang, terhubung, dan berharap.")}
+<div class="grid g2">
+  <div class="card"><h4><span class="ic">✅</span>PFA itu</h4><ul>
+    <li>Memberi rasa selamat dan tenang</li><li>Mendengar tanpa memaksa bercerita</li>
+    <li>Memenuhi keperluan asas (air, tempat, maklumat)</li><li>Menghubungkan dengan sokongan</li>
+    <li>Boleh diberi oleh sesiapa yang terlatih asas</li></ul></div>
+  <div class="card soft"><h4><span class="ic">⛔</span>PFA bukan</h4><ul>
+    <li>Sesi soal-siasat tentang kejadian</li><li>Memaksa seseorang meluahkan trauma</li>
+    <li>Diagnosis atau rawatan klinikal</li><li>Kaunseling atau psikoterapi formal</li>
+    <li>Sesuatu yang hanya pakar boleh buat</li></ul></div>
+</div>
+<div class="sec-head"><h3>3 Prinsip Etika — “Jangan Memudaratkan”</h3></div>
+<div class="grid g3">
+  <div class="card"><h4><span class="ic">🛡️</span>Selamat</h4><p>Pastikan keselamatan fizikal & emosi murid. Lindungi mereka daripada bahaya, orang ramai, atau aib.</p></div>
+  <div class="card"><h4><span class="ic">🤝</span>Bermaruah</h4><p>Hormati murid. Jaga privasi & kerahsiaan. Jangan paksa, jangan menilai, jangan sebarkan cerita.</p></div>
+  <div class="card"><h4><span class="ic">🧭</span>Bersesuaian</h4><p>Hormati budaya, agama, jantina & umur. Bertindak dalam batas peranan; rujuk pihak lebih layak bila perlu.</p></div>
+</div>`;
+
+R.model = ()=>{
+  const data=[
+    {n:"1",t:"LIHAT",sub:"Menilai keadaan & keselamatan",items:["Adakah keadaan selamat? Ada bahaya yang masih wujud?","Siapa mempunyai keperluan asas mendesak (cedera, perlindungan)?","Siapa menunjukkan tekanan emosi serius?","Perhati murid yang diam & menyendiri — mereka mudah terlepas pandang."]},
+    {n:"2",t:"DENGAR",sub:"Mendekati, menenangkan & mendengar",items:["Perkenalkan diri dengan tenang; dapatkan kebenaran sebelum membantu.","Bawa ke tempat tenang; duduk setaraf dengan murid.","Penuhi keperluan asas — air, tempat duduk, kehangatan.","Dengar tanpa memaksa; benarkan murid berdiam diri.","Sahkan perasaan tanpa menilai: “Saya faham ini menakutkan.”"]},
+    {n:"3",t:"HUBUNG",sub:"Menyambung dengan sokongan & maklumat",items:["Bantu selesaikan keperluan segera satu demi satu.","Beri maklumat tepat & sesuai umur — jangan beri yang tak pasti.","Sambung semula dengan orang dipercayai (ibu bapa, GBK).","Jangan biarkan murid berisiko keseorangan.","Buat rujukan rasmi jika keadaan memerlukan."]}
+  ];
+  return secHead("Tindakan Teras","Model 3L — Lihat · Dengar · Hubung","Tekan setiap langkah untuk lihat tindakan terperinci.")+
+    data.map(d=>`<div class="acc"><div class="acc-head"><div class="acc-num">${d.n}</div>
+      <h4>${d.t}<span class="sub">${d.sub}</span></h4><div class="acc-tog">+</div></div>
+      <div class="acc-body"><div class="acc-body-inner"><ul>${d.items.map(i=>`<li>${i}</li>`).join('')}</ul></div></div></div>`).join('')+
+    `<div class="note" style="margin-top:6px"><strong>Sebelum bertindak — SEDIA:</strong> dapatkan maklumat tepat, pastikan kawasan selamat, kenal pasti laluan bantuan, dan tenangkan diri sendiri dahulu.</div>`;
+};
+
+R.reaksi = ()=>{
+  const rendah=[["Takut berpisah, melekat pada orang dewasa","Beri kepastian; pastikan orang dewasa dipercayai berdekatan"],
+    ["Kembali tabiat lama (kencing malam, hisap jari)","Jangan tegur/malukan; bersikap sabar & menerima"],
+    ["Sakit perut/kepala tanpa sebab","Tenangkan; penuhi keperluan fizikal"],
+    ["Rasa bersalah, menyalahkan diri","Yakinkan: ini bukan salah mereka"],
+    ["Banyak bertanya soalan berulang","Jawab jujur & konsisten; “saya tak pasti” tidak mengapa"],
+    ["Sukar fokus di kelas","Kurangkan tekanan akademik; beri rutin yang menstabilkan"]];
+  const menengah=[["Menarik/mengasingkan diri","Hormati ruang, tetapi kekal hadir & boleh dicapai"],
+    ["Marah, memberontak, mudah tersinggung","Jangan balas marah; akui kemarahan sebagai sah"],
+    ["Tingkah laku berisiko","Pantau keselamatan; rujuk GBK jika berisiko"],
+    ["Malu meminta bantuan","Beri ruang sulit; normalkan tindakan minta tolong"],
+    ["“Berlagak okey” / terlalu matang","Hargai kekuatan, tetapi terus tawarkan sokongan"],
+    ["Pemikiran negatif / putus harapan","Ambil serius; nilai risiko & rujuk segera"]];
+  const build=(rows)=>`<div class="rxn"><div class="rh">Reaksi lazim</div><div class="rh">Cara membantu</div>${rows.map(r=>`<div class="rc">${r[0]}</div><div class="rc">${r[1]}</div>`).join('')}</div>`;
+  return secHead("Mengikut Umur","Reaksi Murid & Cara Membantu","Tindak balas berbeza mengikut peringkat perkembangan. Pilih kumpulan umur.")+
+    `<div class="toggle-row"><button class="active" data-rx="r">🧒 Sekolah Rendah</button><button data-rx="m">🎒 Sekolah Menengah</button></div>
+     <div id="rxBox">${build(rendah)}</div>`;
+};
+
+R.cakap = ()=>`
+${secHead("Komunikasi","Apa Patut & Jangan Dikatakan","Niat baik sahaja tidak cukup — ayat yang salah boleh menafikan perasaan murid.")}
+<div class="cmp">
+  <div class="col yes"><h5>✅ Katakan — menyokong</h5>
+    <p>“Saya di sini bersama awak.”</p><p>“Perasaan awak itu normal.”</p><p>“Bukan salah awak.”</p>
+    <p>“Awak selamat sekarang.”</p><p>“Tak mengapa kalau belum mahu bercerita.”</p><p>“Mari kita selesaikan satu-satu.”</p></div>
+  <div class="col no"><h5>⛔ Jangan — memudaratkan</h5>
+    <p>“Awak kena kuat, jangan menangis.”</p><p>“Sudahlah, jangan fikir lagi.”</p><p>“Orang lain lagi teruk daripada awak.”</p>
+    <p>“Saya tahu betul perasaan awak.”</p><p>“Patut bersyukur, bukan sedih.”</p><p>“Semua akan okey, jangan risau.” (janji kosong)</p></div>
+</div>
+<div class="note" style="margin-top:16px"><strong>Mendengar aktif:</strong> beri tumpuan penuh, anggukan, pantulkan perasaan (“Nampaknya awak rasa sangat takut tadi”), dan benarkan kesunyian — jangan memotong.</div>`;
+
+R.kritikal = ()=>`
+${secHead("Berisiko Tinggi","Kes Kritikal — Bertindak Segera")}
+<div class="alert"><h4>⚠️ Tanda amaran bunuh diri / mencederakan diri</h4>
+  <p>Menyatakan keinginan untuk mati/hilang · merasa jadi beban · putus harapan · memberi barang kesayangan · pengasingan mendadak · kesan cederaan diri.</p>
+  <h4 style="margin-top:14px">Tindakan segera — JANGAN tunggu</h4>
+  <ol>
+    <li><b>Jangan tinggalkan murid keseorangan.</b> Kekal bersama mereka.</li>
+    <li><b>Bercakap dengan tenang & terbuka.</b> Bertanya secara langsung TIDAK menambah risiko.</li>
+    <li><b>Pastikan persekitaran selamat;</b> jauhkan apa-apa yang berbahaya.</li>
+    <li><b>Rujuk SEGERA</b> kepada GBK / Pegawai Psikologi / pentadbir; hubungi ibu bapa & 999 jika perlu.</li>
+    <li><b>Dokumentasikan</b> tindakan mengikut prosedur sekolah.</li>
+  </ol></div>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h4><span class="ic">👨‍👩‍👧</span>Berpisah daripada keluarga</h4><p>Pastikan keselamatan & jaga murid sehingga disambung semula. Kekalkan bersama orang dewasa dipercayai; elak janji yang tak pasti.</p></div>
+  <div class="card"><h4><span class="ic">🔁</span>Trauma berterusan</h4><p>Jika tekanan berterusan beberapa minggu atau bertambah teruk, rujuk untuk sokongan profesional. Pantau tidur, makan & hubungan sosial.</p></div>
+</div>`;
+
+R.senario = ()=>{
+  const s=[
+    {tag:"Sekolah Rendah",t:"Kehilangan rakan sekelas",d:"Murid Tahun 4 meninggal akibat kemalangan. Keesokan hari, beberapa rakan termenung, seorang menangis, seorang bertanya berulang “Bila dia balik?”",g:[["Lihat","Tinjau emosi seluruh kelas; kenal pasti yang paling terkesan."],["Dengar","Guna ayat ringkas & jujur tentang kematian; benarkan soalan."],["Hubung","Maklumkan GBK & ibu bapa; rujuk murid yang sangat tertekan."]]},
+    {tag:"Campuran",t:"Selepas banjir",d:"Sekolah dibuka semula selepas banjir. Ramai kehilangan rumah. Murid Tingkatan 2 enggan masuk kelas, duduk berseorangan di koridor.",g:[["Lihat","Kenal pasti keperluan asas (pakaian, makanan, keselamatan)."],["Dengar","Dekati tanpa memaksa; duduk bersama dengan tenang."],["Hubung","Sambung dengan bantuan kebajikan & maklumat pemulihan."]]},
+    {tag:"Sekolah Menengah",t:"Murid berisiko",d:"Murid Tingkatan 4 menulis: “Saya rasa semua orang lebih baik tanpa saya.” Guru subjek memberitahu anda.",g:[["Segera","Jangan tinggalkan keseorangan; pastikan selamat."],["Tanya","Bertanya langsung tentang fikiran membunuh diri secara tenang."],["Rujuk","Maklumkan GBK/Pegawai Psikologi & ibu bapa; dail talian; dokumentasi."]]},
+  ];
+  return secHead("Latihan","Senario untuk Bengkel","Baca situasi, fikirkan tindakan anda, kemudian dedahkan panduan.")+
+    s.map((x,i)=>`<div class="scn" data-scn="${i}"><span class="tag">${x.tag}</span><h4>${x.t}</h4><p>${x.d}</p>
+      <button class="btn ghost" style="margin-top:12px" data-rev="${i}">Lihat panduan ↓</button>
+      <div class="reveal">${x.g.map(g=>`<h5>${g[0]}</h5><ul><li>${g[1]}</li></ul>`).join('')}</div></div>`).join('');
+};
+
+R.kuiz = ()=>`${secHead("Nilai Kefahaman","Kuiz Diri Ringkas","6 soalan. Pilih jawapan — maklum balas diberi serta-merta.")}<div id="quizBox"></div>`;
+
+R.talian = ()=>`
+${secHead("Sokongan","Laluan Rujukan & Talian Bantuan")}
+<div class="grid g2" style="margin-bottom:18px">
+  <div class="card"><h4><span class="ic">🪜</span>Aras rujukan</h4><ul>
+    <li><b>1.</b> Guru terlatih PFA — beri PFA awal & rujuk</li>
+    <li><b>2.</b> Guru Bimbingan & Kaunseling (GBK) — saringan & sokongan</li>
+    <li><b>3.</b> Pegawai Psikologi PPD/JPN — intervensi & kes kompleks</li>
+    <li><b>4.</b> Perkhidmatan luar (KKM/Hospital) — penilaian & rawatan</li></ul></div>
+  <div class="card soft"><h4><span class="ic">⏱️</span>Bila merujuk</h4><ul>
+    <li>Risiko bunuh diri / cederakan diri — SEGERA</li>
+    <li>Tekanan teruk yang tak reda</li>
+    <li>Tanda penderaan / keganasan / pengabaian</li>
+    <li>Keperluan melebihi peranan anda</li></ul></div>
+</div>
+<div class="help-grid">${HELP.map(helpCard).join('')}</div>
+<p style="color:var(--muted);font-size:.82rem;margin-top:12px">Sahkan semula nombor sebelum diedarkan kerana perkhidmatan boleh berubah.</p>`;
+
+R.jagadiri = ()=>`
+${secHead("Untuk Anda","Jaga Diri Penyedia PFA","Anda tidak boleh menuang dari cawan yang kosong. Menjaga diri adalah sebahagian tugas.")}
+<div class="grid g2">
+  <div class="card"><h4><span class="ic">🤲</span>Sebelum & semasa</h4><ul><li>Kenali had anda; jangan ambil lebih daripada yang termampu</li><li>Bekerja berpasukan & bergilir</li><li>Ambil rehat pendek, minum air, bernafas tenang</li></ul></div>
+  <div class="card"><h4><span class="ic">🌱</span>Selepas</h4><ul><li>Kembali kepada rutin sihat (tidur, makan, senaman)</li><li>Berbincang dengan rakan/penyelia — anda juga perlu didengari</li><li>Dapatkan sokongan profesional jika keletihan berterusan</li></ul></div>
+</div>
+<div class="note" style="margin-top:16px"><strong>Hargai sumbangan anda.</strong> Anda telah membuat perbezaan, walaupun anda tidak dapat “membetulkan” segalanya.</div>`;
+
+/* ===== MENENGAH ===== */
+R.apaitu = ()=>`
+${secHead("Mula di sini","Apa itu PFA?","PFA = pertolongan cemas untuk perasaan. Sama macam kita balut luka, kita boleh tolong tenangkan hati kawan yang sedang susah.")}
+<div class="grid g3">
+  <div class="card"><h4><span class="ic">👀</span>Perasan</h4><p>Sedar bila kawan berubah — jadi sunyi, murung, atau berbeza daripada biasa.</p></div>
+  <div class="card"><h4><span class="ic">👂</span>Dengar</h4><p>Beri masa & dengar tanpa menghakim. Kamu tak perlu ada jawapan untuk semuanya.</p></div>
+  <div class="card"><h4><span class="ic">🔗</span>Bawa jumpa</h4><p>Bawa kawan jumpa orang dewasa yang boleh tolong — kaunselor, guru, ibu bapa.</p></div>
+</div>
+<div class="note" style="margin-top:16px"><strong>Ingat:</strong> kamu bukan doktor atau kaunselor. Tugas kamu ialah <b>peduli</b> dan <b>sambungkan</b> kawan dengan bantuan sebenar.</div>`;
+
+R.tolong = (mode)=> mode==='rendah' ? `
+${secHead("Jadi Kawan Baik","Cara Tolong Kawan")}
+<div class="bigsteps">
+  <div class="bigstep"><span class="e">🧍</span><div><h4>1. Pergi dekat</h4><p>Duduk dengan kawan. Jangan biar dia sorang-sorang.</p></div></div>
+  <div class="bigstep"><span class="e">👂</span><div><h4>2. Tanya & dengar</h4><p>Tanya “Kamu okey tak?” Dengar betul-betul.</p></div></div>
+  <div class="bigstep"><span class="e">🧑‍🏫</span><div><h4>3. Panggil cikgu</h4><p>Bawa kawan jumpa cikgu atau orang dewasa.</p></div></div>
+</div>` : `
+${secHead("Sokongan Rakan","Tolong Kawan yang Susah Hati")}
+<div class="grid g3">
+  <div class="card"><h4>👀 1. Perasan</h4><p>Kawan jadi menyendiri, hilang minat, selalu sedih/marah, atau cakap benda yang merisaukan.</p></div>
+  <div class="card"><h4>👂 2. Dengar</h4><p>Cari tempat tenang. Dengar tanpa memotong. Cakap “Aku ada untuk kau.” Jangan paksa dia cerita.</p></div>
+  <div class="card"><h4>🔗 3. Sambung</h4><p>Galakkan & temankan kawan jumpa kaunselor/guru. Kalau bahaya, beritahu orang dewasa terus.</p></div>
+</div>
+<div class="cmp" style="margin-top:18px">
+  <div class="col yes"><h5>✅ Boleh cakap</h5><p>“Aku dengar kau.”</p><p>“Itu bukan salah kau.”</p><p>“Kau tak keseorangan.”</p><p>“Jom kita cari orang yang boleh tolong.”</p></div>
+  <div class="col no"><h5>⛔ Elak cakap</h5><p>“Lupakan je lah.”</p><p>“Kau over sangat.”</p><p>“Orang lain lagi teruk.”</p><p>“Jangan beritahu sesiapa.” (rahsia bahaya)</p></div>
+</div>`;
+
+R.diri = ()=>`
+${secHead("Untuk Kamu","Kalau Kamu Sendiri Rasa Tak Okey","Susah hati, cemas, atau rasa terbeban itu manusiawi — dan ia boleh berlalu dengan sokongan yang betul.")}
+<div class="grid g2">
+  <div class="card"><h4><span class="ic">💬</span>Cakap dengan seseorang</h4><p>Beritahu orang yang kamu percaya — kaunselor, guru, ibu bapa, atau kawan rapat. Meminta bantuan ialah tanda kekuatan, bukan kelemahan.</p></div>
+  <div class="card"><h4><span class="ic">🧘</span>Jaga asas</h4><p>Cukup tidur, makan, gerakkan badan, dan kurangkan skrin sebelum tidur. Perkara kecil ini banyak membantu mood.</p></div>
+  <div class="card"><h4><span class="ic">🌬️</span>Tenangkan badan</h4><p>Bila cemas, cuba teknik nafas & “grounding” di bahagian <b>Tenangkan Diri</b>.</p></div>
+  <div class="card"><h4><span class="ic">📵</span>Hadkan banding-banding</h4><p>Apa yang kamu nampak di media sosial bukan gambaran penuh. Kamu tak perlu jadi sempurna.</p></div>
+</div>
+<div class="alert" style="margin-top:16px"><h4>Jika kamu terfikir untuk mencederakan diri</h4><p>Tolong beritahu orang dewasa dipercayai <b>sekarang</b>, atau dail talian bantuan di butang <b>“Bantuan Segera”</b>. Kamu penting, dan ada orang yang sedia membantu.</p></div>`;
+
+R.bahaya = ()=>`
+${secHead("Penting","Tanda Bahaya — Bila Beritahu Orang Dewasa SEGERA","Ada masa kamu TIDAK patut simpan rahsia, walaupun kawan minta. Keselamatan lebih penting daripada janji.")}
+<div class="alert"><h4>Beritahu orang dewasa serta-merta jika kawan...</h4>
+  <ol><li>Cakap pasal mahu mati, hilang, atau “lebih baik tak ada”.</li>
+  <li>Ada rancangan atau cara untuk mencederakan diri.</li>
+  <li>Sedang dibuli teruk, didera, atau dalam bahaya.</li>
+  <li>Mula beri barang kesayangan & ucap selamat tinggal pelik.</li></ol>
+  <p style="margin-top:10px"><b>Apa kamu buat:</b> jangan tinggalkan dia sendiri · dengar tanpa menghukum · terus bawa/beritahu kaunselor, guru, atau ibu bapa · dail talian bantuan.</p></div>
+<div class="note" style="margin-top:16px"><strong>Bertanya tidak bahaya.</strong> Bertanya “Adakah kau terfikir nak cederakan diri?” TIDAK akan buat keadaan lebih teruk — ia menunjukkan kamu ambil berat.</div>`;
+
+/* ===== RENDAH ===== */
+const FEELINGS=[
+  {e:"😀",l:"Gembira",msg:"Bagus! Kongsi kegembiraan dengan kawan dan keluarga.",act:"Senyum & ucap terima kasih kepada seseorang."},
+  {e:"😢",l:"Sedih",msg:"Tak apa untuk rasa sedih. Sedih akan reda.",act:"Beritahu cikgu atau ibu/ayah perasaan kamu."},
+  {e:"😠",l:"Marah",msg:"Marah itu normal. Mari tenangkan badan dulu.",act:"Tarik nafas perlahan 3 kali, kemudian bercakap."},
+  {e:"😨",l:"Takut",msg:"Kamu selamat sekarang. Kamu tak keseorangan.",act:"Pegang tangan orang dewasa & beritahu apa kamu takut."},
+  {e:"😟",l:"Risau",msg:"Bila risau, berkongsi membuat hati lebih ringan.",act:"Cerita kepada orang yang kamu percaya."},
+  {e:"😴",l:"Penat",msg:"Badan kamu perlu rehat. Itu okey.",act:"Minum air & rehat sebentar."},
+  {e:"😕",l:"Keliru",msg:"Tak apa kalau tak faham. Bertanya itu bagus.",act:"Tanya cikgu untuk bantuan."},
+  {e:"🥰",l:"Disayangi",msg:"Indahnya! Ramai orang sayangkan kamu.",act:"Beri pelukan atau ucapan baik kepada seseorang."},
+];
+R.perasaan = ()=>
+  secHead("Hati Saya","Perasaan Saya","Tekan muka yang sama macam perasaan kamu hari ini.")+
+  `<div class="feel-grid">${FEELINGS.map((x,i)=>`<button class="feel" data-feel="${i}"><span class="e">${x.e}</span><span class="l">${x.l}</span></button>`).join('')}</div>
+   <div class="feel-out" id="feelOut"></div>`;
+
+R.sedih = ()=>`
+${secHead("Langkah Mudah","Kalau Saya Sedih atau Takut")}
+<div class="bigsteps">
+  <div class="bigstep"><span class="e">🌬️</span><div><h4>1. Tarik nafas perlahan</h4><p>Tarik nafas… tahan… hembus. Buat 3 kali. (Cuba di “Cara Bernafas”)</p></div></div>
+  <div class="bigstep"><span class="e">🗣️</span><div><h4>2. Beritahu orang dewasa</h4><p>Cakap dengan cikgu, ibu, ayah, atau kaunselor. Mereka mahu tolong kamu.</p></div></div>
+  <div class="bigstep"><span class="e">💧</span><div><h4>3. Minum air & rehat</h4><p>Duduk di tempat selesa. Minum sedikit air. Rasa kamu akan kembali tenang.</p></div></div>
+  <div class="bigstep"><span class="e">🧸</span><div><h4>4. Buat benda menenangkan</h4><p>Lukis, baca, atau pegang benda kesayangan. Sedih akan beransur reda.</p></div></div>
+</div>
+<div class="note" style="margin-top:16px"><strong>Ingat ya:</strong> semua perasaan okey, dan kamu tidak pernah keseorangan. 💛</div>`;
+
+R.nafas = ()=>`
+${secHead("Tenang","Cara Bernafas Menenangkan","Tekan butang, kemudian ikut bulatan. Besar = tarik nafas. Kecil = hembus.")}
+<div class="card"><div class="breath">
+  <div class="breath-stage"><div class="breath-ring"></div><div class="breath-circle exhale" id="bCircle"></div></div>
+  <div class="breath-word" id="bWord">Sedia?</div>
+  <div class="breath-count" id="bCount"></div>
+  <div class="btn-row"><button class="btn" id="bStart">▶ Mula bernafas</button><button class="btn ghost hidden" id="bStop">■ Berhenti</button></div>
+</div></div>`;
+
+R.beritahu = ()=>`
+${secHead("Bantuan","Saya Boleh Beritahu Siapa?","Orang-orang ini ada untuk menjaga kamu. Kamu boleh beritahu mereka apa-apa sahaja.")}
+<div class="grid g2">
+  <div class="card"><h4><span class="ic">🧑‍🏫</span>Cikgu</h4><p>Cikgu di sekolah sentiasa boleh tolong kamu.</p></div>
+  <div class="card"><h4><span class="ic">👩‍👧</span>Ibu & Ayah</h4><p>Keluarga kamu sayangkan kamu dan mahu tahu.</p></div>
+  <div class="card"><h4><span class="ic">💚</span>Guru Kaunseling</h4><p>Kaunselor sekolah pakar mendengar masalah kamu.</p></div>
+  <div class="card"><h4><span class="ic">☎️</span>Talian Bantuan</h4><p>Buddy Bear (kanak-kanak): <b>1-800-18-2327</b>. Atau tekan butang “Bantuan Segera”.</p></div>
+</div>
+<div class="alert" style="margin-top:16px"><h4>Kalau sangat penting</h4><p>Kalau ada orang dalam bahaya, beritahu orang dewasa <b>dengan segera</b> atau dail <b>999</b>.</p></div>`;
+
+/* ---------------- STATE + MOUNT ---------------- */
+let MODE='guru', SEC=SECTIONS.guru[0].id;
+
+function renderNav(){
+  const nav=document.getElementById('nav'); nav.innerHTML='';
+  SECTIONS[MODE].forEach(s=>{
+    const b=el(`<button class="nav-pill ${s.id===SEC?'active':''}">${s.label}</button>`);
+    b.onclick=()=>{SEC=s.id;mount();};
+    nav.appendChild(b);
+  });
+}
+function renderHero(){
+  const h=HERO[MODE];
+  const three = MODE==='rendah' ? '' :
+    `<div class="three-l"><span>👀 ${MODE==='guru'?'LIHAT':'Perasan'}</span><span>👂 ${MODE==='guru'?'DENGAR':'Dengar'}</span><span>🔗 ${MODE==='guru'?'HUBUNG':'Bawa jumpa'}</span></div>`;
+  return `<div class="hero"><div class="eyebrow">${h.eyebrow}</div><h2>${h.h}</h2><p>${h.p}</p>${three}</div>`;
+}
+function mount(){
+  const app=document.getElementById('app');
+  const fn=R[SEC];
+  app.innerHTML = renderHero() + `<div class="screen">${fn?fn(MODE):'<p>Akan datang.</p>'}</div>`;
+  renderNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+  attach();
+}
+
+/* attach interactive handlers for current screen */
+function attach(){
+  // accordion
+  document.querySelectorAll('.acc-head').forEach(h=>{
+    h.onclick=()=>{const a=h.closest('.acc');const body=a.querySelector('.acc-body');
+      const open=a.classList.toggle('open');
+      body.style.maxHeight = open ? body.scrollChildHeight() : 0;};
+  });
+  // reaction toggle
+  const rxBtns=document.querySelectorAll('[data-rx]');
+  if(rxBtns.length){
+    const rendah=`<div class="rxn"><div class="rh">Reaksi lazim</div><div class="rh">Cara membantu</div>`+
+      [["Takut berpisah, melekat pada orang dewasa","Beri kepastian; pastikan orang dewasa dipercayai berdekatan"],["Kembali tabiat lama (kencing malam, hisap jari)","Jangan tegur/malukan; sabar & menerima"],["Sakit perut/kepala tanpa sebab","Tenangkan; penuhi keperluan fizikal"],["Rasa bersalah, menyalahkan diri","Yakinkan: ini bukan salah mereka"],["Banyak soalan berulang","Jawab jujur & konsisten"],["Sukar fokus di kelas","Kurangkan tekanan; beri rutin menstabilkan"]].map(r=>`<div class="rc">${r[0]}</div><div class="rc">${r[1]}</div>`).join('')+`</div>`;
+    const menengah=`<div class="rxn"><div class="rh">Reaksi lazim</div><div class="rh">Cara membantu</div>`+
+      [["Menarik/mengasingkan diri","Hormati ruang, kekal hadir"],["Marah, mudah tersinggung","Jangan balas marah; akui sebagai sah"],["Tingkah laku berisiko","Pantau keselamatan; rujuk GBK"],["Malu meminta bantuan","Beri ruang sulit; normalkan minta tolong"],["“Berlagak okey”","Hargai kekuatan; terus tawar sokongan"],["Putus harapan","Ambil serius; nilai risiko & rujuk segera"]].map(r=>`<div class="rc">${r[0]}</div><div class="rc">${r[1]}</div>`).join('')+`</div>`;
+    rxBtns.forEach(b=>b.onclick=()=>{rxBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');
+      document.getElementById('rxBox').innerHTML = b.dataset.rx==='r'?rendah:menengah;});
+  }
+  // scenarios
+  document.querySelectorAll('[data-rev]').forEach(b=>{
+    b.onclick=()=>{const s=b.closest('.scn');const open=s.classList.toggle('open');
+      b.textContent= open?'Sembunyi panduan ↑':'Lihat panduan ↓';};
+  });
+  // quiz
+  if(document.getElementById('quizBox')) buildQuiz();
+  // feelings
+  if(document.getElementById('feelOut')){
+    const out=document.getElementById('feelOut');
+    document.querySelectorAll('[data-feel]').forEach(btn=>btn.onclick=()=>{
+      document.querySelectorAll('.feel').forEach(x=>x.classList.remove('sel'));btn.classList.add('sel');
+      const x=FEELINGS[btn.dataset.feel];
+      out.innerHTML=`<span class="e">${x.e}</span><h4>Kamu rasa ${x.l.toLowerCase()}</h4><p>${x.msg}</p><p style="margin-top:8px"><b>Cuba ini:</b> ${x.act}</p>`;
+      out.classList.add('show');out.scrollIntoView({behavior:'smooth',block:'center'});
+    });
+  }
+  // breathing
+  if(document.getElementById('bStart')) initBreath();
+}
+// helper to measure full height for accordion
+Element.prototype.scrollChildHeight=function(){return this.querySelector('.acc-body-inner').offsetHeight+'px';};
+
+/* ---------- QUIZ ---------- */
+const QUIZ=[
+  {q:"Apakah perkara PERTAMA dalam model 3L?",o:["Hubung dengan ibu bapa","Lihat & nilai keselamatan","Beri nasihat menyelesaikan masalah"],a:1,f:"LIHAT dahulu — nilai keselamatan & kenal pasti siapa paling memerlukan bantuan."},
+  {q:"Manakah ayat yang MENYOKONG?",o:["“Awak kena kuat, jangan menangis.”","“Orang lain lagi teruk.”","“Tak mengapa kalau belum mahu bercerita.”"],a:2,f:"Memberi ruang tanpa paksaan menghormati kesediaan murid."},
+  {q:"Bertanya terus kepada murid tentang fikiran membunuh diri akan...",o:["Menambah risiko, jadi elakkan","Menunjukkan kamu peduli & tidak menambah risiko","Hanya boleh dibuat oleh doktor"],a:1,f:"Bertanya dengan tenang TIDAK menambah risiko — ia membuka ruang untuk bantuan."},
+  {q:"Murid berisiko bunuh diri patut...",o:["Dibiar bersendirian untuk privasi","Tidak ditinggalkan keseorangan & dirujuk SEGERA","Disuruh balik rehat dulu"],a:1,f:"Kekal bersama mereka, pastikan selamat, dan rujuk segera."},
+  {q:"PFA paling tepat digambarkan sebagai...",o:["Sesi kaunseling formal","Pertolongan cemas untuk emosi","Diagnosis masalah mental"],a:1,f:"PFA ialah sokongan awal — bukan kaunseling atau diagnosis."},
+  {q:"Untuk kanak-kanak sekolah rendah, komunikasi terbaik ialah...",o:["Istilah teknikal yang tepat","Bahasa mudah, jujur, & boleh guna lukisan/main","Elak beri sebarang maklumat"],a:1,f:"Bahasa ringkas & medium seperti lukisan sesuai dengan perkembangan mereka."},
+];
+function buildQuiz(){
+  const box=document.getElementById('quizBox');let score=0,answered=0;
+  box.innerHTML=QUIZ.map((q,i)=>`<div class="quiz-q"><div class="qn">${i+1}. ${q.q}</div>
+    ${q.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}
+    <div class="qfb" id="fb${i}">${q.f}</div></div>`).join('')+`<div id="scoreBox"></div>`;
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const qi=+b.dataset.q, oi=+b.dataset.o, q=QUIZ[qi];
+    const sibs=box.querySelectorAll(`.opt[data-q="${qi}"]`);
+    if([...sibs].some(s=>s.disabled))return;
+    sibs.forEach(s=>{s.disabled=true;if(+s.dataset.o===q.a)s.classList.add('correct');});
+    if(oi!==q.a)b.classList.add('wrong'); else score++;
+    document.getElementById('fb'+qi).classList.add('show');
+    answered++;
+    if(answered===QUIZ.length){
+      document.getElementById('scoreBox').innerHTML=`<div class="score"><div class="big">${score}/${QUIZ.length}</div>
+      <p>${score>=5?'Cemerlang! Anda bersedia memberi PFA asas. 🌟':score>=3?'Bagus — ulang kaji bahagian yang anda terlepas.':'Teruskan belajar — semak semula Model 3L & Kes Kritikal.'}</p></div>`;
+      document.getElementById('scoreBox').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+}
+
+/* ---------- BREATHING ---------- */
+let bTimer=null;
+function initBreath(){
+  const circle=document.getElementById('bCircle'),word=document.getElementById('bWord'),
+    count=document.getElementById('bCount'),start=document.getElementById('bStart'),stop=document.getElementById('bStop');
+  // phases: inhale 4s, hold 4s, exhale 6s
+  const phases=[{t:'Tarik nafas…',d:4,c:'inhale'},{t:'Tahan…',d:4,c:'inhale'},{t:'Hembus perlahan…',d:6,c:'exhale'}];
+  let pi=0,left=0;
+  function step(){
+    const p=phases[pi];word.textContent=p.t;
+    circle.classList.remove('inhale','exhale');
+    circle.style.transitionDuration=p.d+'s';
+    void circle.offsetWidth; circle.classList.add(p.c);
+    left=p.d;count.textContent=left;
+    bTimer=setInterval(()=>{left--;if(left<=0){clearInterval(bTimer);pi=(pi+1)%phases.length;step();}else count.textContent=left;},1000);
+  }
+  start.onclick=()=>{start.classList.add('hidden');stop.classList.remove('hidden');pi=0;step();};
+  stop.onclick=()=>{clearInterval(bTimer);start.classList.remove('hidden');stop.classList.add('hidden');
+    word.textContent='Syabas! 🌿';count.textContent='';circle.classList.remove('inhale');circle.classList.add('exhale');};
+}
+
+/* ---------- MODE SWITCH ---------- */
+document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>{
+  if(bTimer)clearInterval(bTimer);
+  MODE=b.dataset.set; document.body.setAttribute('data-mode',MODE);
+  document.querySelectorAll('.mode-btn').forEach(x=>x.classList.toggle('active',x===b));
+  SEC=SECTIONS[MODE][0].id; mount();
+});
+
+/* ---------- SOS modal ---------- */
+document.getElementById('modalHelp').innerHTML=HELP.map(helpCard).join('');
+const modal=document.getElementById('modal');
+document.getElementById('sosBtn').onclick=()=>modal.classList.add('show');
+document.getElementById('closeModal').onclick=()=>modal.classList.remove('show');
+modal.onclick=(e)=>{if(e.target===modal)modal.classList.remove('show');};
+
+/* ---------- INIT ---------- */
+mount();
+</script>
+</body>
+</html>

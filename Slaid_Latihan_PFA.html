@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Slaid Latihan PFA — Latihan Guru | JPN Kedah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF6F2; --bg2:#E2F0EA;
+  --ink:#13302B; --muted:#5A726A; --faint:#8BA098;
+  --surface:#FFFFFF; --surface2:#F4FAF7;
+  --primary:#0FB5A1; --primary-dk:#0A8676; --primary-soft:#D2F2EC;
+  --sky:#2E9BD6; --sky-soft:#DCEEF9;
+  --amber:#FFB020; --amber-soft:#FFEFCF;
+  --coral:#FF6B5C; --coral-soft:#FFE0DB;
+  --line:#D8E8E1; --line2:#E8F1ED;
+  --ok:#1F9D57; --ok-soft:#DCF1E4; --bad:#E05242; --bad-soft:#FBE2DE;
+  --radius:22px; --radius-sm:14px;
+  --shadow:0 14px 40px -20px rgba(15,60,50,.45);
+  --shadow-lg:0 30px 70px -28px rgba(15,60,50,.55);
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0C1C19; --bg2:#102621; --ink:#E9F5F0; --muted:#9DB6AE; --faint:#6E867E;
+  --surface:#142E28; --surface2:#0F2520; --primary-soft:#123C36; --sky-soft:#10303F;
+  --amber-soft:#3A2E12; --coral-soft:#3A211D; --line:#24443C; --line2:#1B362F;
+  --ok-soft:#10301F; --bad-soft:#3A1F1B;
+  --shadow:0 14px 40px -18px rgba(0,0,0,.7); --shadow-lg:0 30px 70px -26px rgba(0,0,0,.8);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--body);color:var(--ink);background:
+    radial-gradient(1100px 560px at 8% -10%, var(--primary-soft), transparent 60%),
+    radial-gradient(900px 520px at 108% 0%, var(--amber-soft), transparent 55%),
+    linear-gradient(160deg,var(--bg),var(--bg2));
+  background-attachment:fixed;overflow:hidden;transition:background .5s,color .3s;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:var(--body);cursor:pointer;border:0;background:none;color:inherit}
+.app{height:100dvh;display:flex;flex-direction:column}
+
+/* ---------- TOP BAR ---------- */
+.bar{display:flex;align-items:center;gap:12px;padding:11px 18px;flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,.25));
+  backdrop-filter:blur(10px) saturate(140%);border-bottom:1px solid var(--line);}
+[data-theme="dark"] .bar{background:linear-gradient(180deg,rgba(20,46,40,.7),rgba(20,46,40,.2))}
+.bar .home{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--primary),var(--primary-dk));color:#fff;font-family:var(--display);font-weight:800;font-size:15px;box-shadow:var(--shadow)}
+.bar .ttl{font-family:var(--display);font-weight:700;font-size:.98rem;color:var(--ink);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .ttl small{display:block;font-family:var(--body);font-weight:500;font-size:.7rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+.bar .spacer{flex:1}
+.tool{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.05rem;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);transition:.18s}
+.tool:hover{border-color:var(--primary);color:var(--primary-dk);transform:translateY(-1px)}
+.tool.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.counter{font-family:var(--display);font-weight:700;font-size:.86rem;color:var(--muted);padding:0 6px;white-space:nowrap}
+
+/* ---------- STAGE ---------- */
+.stagewrap{flex:1;position:relative;overflow:hidden}
+.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:30px 26px;overflow-y:auto}
+.slide{width:100%;max-width:940px;animation:slidein .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slidein{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:700;font-size:.74rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--primary-dk);background:var(--primary-soft);
+  padding:6px 13px;border-radius:999px;margin-bottom:16px}
+.slide h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3.4rem);line-height:1.04;letter-spacing:-.02em}
+.slide h2{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.1;letter-spacing:-.01em}
+.slide .lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--muted);margin-top:14px;max-width:760px;line-height:1.6}
+
+/* title slide */
+.s-title{text-align:left}
+.s-title .unitno{font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,12vw,7rem);line-height:.85;
+  background:linear-gradient(135deg,var(--primary),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em}
+.s-title .em{font-size:clamp(2.6rem,8vw,4.4rem);margin-bottom:8px}
+.s-title h1{margin-top:6px;max-width:14ch}
+.s-title .meta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.85rem;color:var(--ink);box-shadow:var(--shadow);display:inline-flex;gap:7px;align-items:center}
+
+/* objective */
+.obj-list{display:grid;gap:12px;margin-top:24px}
+.obj{display:flex;gap:15px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:15px 18px;box-shadow:var(--shadow)}
+.obj .n{width:34px;height:34px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;font-family:var(--display);
+  font-weight:800;color:#fff;background:linear-gradient(145deg,var(--sky),var(--primary));font-size:.95rem}
+.obj p{font-weight:500;font-size:1.02rem}
+
+/* cards / content */
+.cards{display:grid;gap:16px;margin-top:24px}
+.c2{grid-template-columns:repeat(2,1fr)} .c3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:760px){.c2,.c3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card .ce{font-size:2rem;display:block;margin-bottom:8px}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.18rem;color:var(--ink);margin-bottom:5px}
+.card p{color:var(--muted);font-size:.98rem;line-height:1.55}
+.card.accent-1{border-top:4px solid var(--primary)} .card.accent-2{border-top:4px solid var(--sky)}
+.card.accent-3{border-top:4px solid var(--amber)} .card.accent-4{border-top:4px solid var(--coral)}
+ul.pts{list-style:none;margin-top:22px;display:grid;gap:12px}
+ul.pts li{position:relative;padding-left:34px;font-size:1.08rem;line-height:1.5}
+ul.pts li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:7px;
+  background:var(--primary-soft);border:2px solid var(--primary)}
+ul.pts li::after{content:"✓";position:absolute;left:5px;top:2px;color:var(--primary-dk);font-weight:800;font-size:.9rem}
+
+/* reveal */
+.reveal-q{background:var(--surface);border:2px dashed var(--sky);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);margin-top:8px}
+.reveal-q .qq{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ink)}
+.reveal-ans{margin-top:18px;display:none}
+.reveal-ans.show{display:block;animation:slidein .4s ease both}
+.reveal-ans .box{background:var(--ok-soft);border-left:6px solid var(--ok);border-radius:14px;padding:18px 20px}
+.reveal-ans .box p{font-size:1.05rem;line-height:1.55}
+
+/* 3L interactive */
+.threeL{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media(max-width:680px){.threeL{grid-template-columns:1fr}}
+.lcard{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:22px 18px;text-align:center;
+  box-shadow:var(--shadow);transition:.2s;cursor:pointer}
+.lcard:hover{transform:translateY(-4px);border-color:var(--primary)}
+.lcard.sel{border-color:var(--primary);background:var(--primary-soft)}
+.lcard .le{font-size:2.4rem}
+.lcard h3{font-family:var(--display);font-weight:800;font-size:1.5rem;margin:6px 0 2px;letter-spacing:.02em}
+.lcard .sub{font-size:.85rem;color:var(--muted)}
+.lpanel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);min-height:60px}
+.lpanel.empty{display:flex;align-items:center;justify-content:center;color:var(--faint);font-style:italic}
+.lpanel ul{list-style:none;display:grid;gap:10px}
+.lpanel li{position:relative;padding-left:26px;font-size:1.02rem}
+.lpanel li::before{content:"→";position:absolute;left:0;color:var(--primary);font-weight:800}
+
+/* sort activity */
+.sort-items{display:grid;gap:12px;margin-top:22px}
+.sortrow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;box-shadow:var(--shadow);
+  display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sortrow .txt{flex:1;min-width:160px;font-size:1.02rem;font-weight:500}
+.sortrow .opts{display:flex;gap:8px}
+.sbtn{border:2px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:.9rem;transition:.15s;background:var(--surface2)}
+.sbtn.say:hover{border-color:var(--ok);color:var(--ok)} .sbtn.dont:hover{border-color:var(--bad);color:var(--bad)}
+.sortrow.done .sbtn{opacity:.4} .sortrow.done .sbtn.chosen{opacity:1}
+.sortrow.correct{background:var(--ok-soft);border-color:var(--ok)} .sortrow.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.sortrow .fb{flex-basis:100%;font-size:.9rem;color:var(--muted);display:none}
+.sortrow.done .fb{display:block}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);margin-top:14px}
+.quiz .qn{font-family:var(--display);font-weight:700;font-size:1.25rem;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--surface2);border-radius:13px;
+  padding:14px 17px;margin:9px 0;font-size:1.02rem;transition:.15s}
+.opt:hover{border-color:var(--primary)}
+.opt.correct{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.qfb{margin-top:12px;font-size:.96rem;color:var(--muted);display:none;padding-left:4px}
+.qfb.show{display:block}
+
+/* scenario */
+.scn{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-top:8px}
+.scn .tag{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);background:var(--amber-soft);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.scn .sit{font-size:1.1rem;line-height:1.6}
+.scn .guide{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;display:none}
+.scn .guide.show{display:block;animation:slidein .35s ease both}
+.scn .guide h4{color:var(--primary-dk);font-family:var(--display);margin:10px 0 4px;font-size:1rem}
+.scn .guide ul{list-style:none}.scn .guide li{position:relative;padding-left:24px;margin:5px 0}
+.scn .guide li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+
+/* breathing */
+.breath{display:grid;place-items:center;gap:18px;margin-top:18px;text-align:center}
+.bstage{width:240px;height:240px;display:grid;place-items:center;position:relative}
+.bcircle{width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff9,transparent 60%),linear-gradient(145deg,var(--primary),var(--sky));
+  box-shadow:0 24px 50px -18px var(--primary);transition:transform 4s cubic-bezier(.4,0,.4,1)}
+.bcircle.inhale{transform:scale(1.7)} .bcircle.exhale{transform:scale(1)}
+.bring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--primary);opacity:.3}
+.bword{font-family:var(--display);font-size:1.5rem;color:var(--primary-dk);min-height:1.5em}
+.bcount{font-family:var(--display);font-size:2.2rem;font-weight:800;color:var(--amber)}
+
+/* takeaway */
+.s-takeaway .wrap-t{background:linear-gradient(140deg,var(--primary),var(--primary-dk));color:#fff;border-radius:var(--radius);
+  padding:30px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;margin-top:8px}
+.s-takeaway .wrap-t::after{content:"";position:absolute;right:-50px;bottom:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),transparent 70%)}
+.s-takeaway .wrap-t h2{color:#fff} .s-takeaway .wrap-t .kicker{background:rgba(255,255,255,.2);color:#fff}
+.s-takeaway ul{list-style:none;margin-top:18px;display:grid;gap:12px;position:relative}
+.s-takeaway li{position:relative;padding-left:32px;font-size:1.1rem;line-height:1.5}
+.s-takeaway li::before{content:"★";position:absolute;left:0;color:var(--amber);font-size:1.1rem}
+
+/* placeholder */
+.ph{text-align:center;padding:30px}
+.ph .pe{font-size:3.2rem} .ph h2{margin-top:10px}
+.ph .badge{display:inline-block;margin-top:14px;background:var(--amber-soft);color:#9a6a08;font-weight:700;padding:8px 16px;border-radius:999px;font-size:.9rem}
+
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--primary);color:#fff;font-weight:700;
+  border-radius:13px;padding:13px 24px;font-size:1rem;box-shadow:var(--shadow);transition:.18s;margin-top:16px}
+.btn:hover{transform:translateY(-2px)} .btn.ghost{background:var(--surface);color:var(--primary-dk);border:1px solid var(--line);box-shadow:none}
+
+/* ---------- BOTTOM CONTROLS ---------- */
+.controls{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:12px 18px;border-top:1px solid var(--line);
+  background:linear-gradient(0deg,rgba(255,255,255,.7),rgba(255,255,255,.2));backdrop-filter:blur(10px)}
+[data-theme="dark"] .controls{background:linear-gradient(0deg,rgba(20,46,40,.7),rgba(20,46,40,.2))}
+.progress{flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--sky));transition:width .4s ease;width:0}
+.nav-btn{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:1.3rem;
+  background:var(--primary);color:#fff;box-shadow:var(--shadow);transition:.18s}
+.nav-btn:hover{transform:translateY(-2px)} .nav-btn:disabled{opacity:.35;cursor:default;transform:none}
+.nav-btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+
+/* ---------- HOME ---------- */
+.home{position:absolute;inset:0;overflow-y:auto;padding:30px 22px 50px}
+.home-inner{max-width:1040px;margin:0 auto}
+.hero{background:linear-gradient(140deg,var(--primary),var(--primary-dk));color:#fff;border-radius:28px;padding:38px 34px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.hero::after{content:"";position:absolute;right:-60px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.2),transparent 70%)}
+.hero .eyebrow{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.9}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5vw,3rem);line-height:1.04;margin:10px 0;max-width:18ch}
+.hero p{max-width:560px;opacity:.95;font-size:1.05rem}
+.hero .htags{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.hero .htags span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;font-weight:600;font-size:.82rem}
+.sec-label{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ink);margin:30px 4px 14px}
+.ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.ugrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ugrid{grid-template-columns:1fr}}
+.ucard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);
+  transition:.2s;text-align:left;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.ucard:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:var(--shadow-lg)}
+.ucard .top{display:flex;align-items:center;justify-content:space-between}
+.ucard .ue{font-size:2rem}
+.ucard .uno{font-family:var(--display);font-weight:800;font-size:.95rem;color:#fff;background:linear-gradient(145deg,var(--primary),var(--sky));
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.ucard h3{font-family:var(--display);font-weight:700;font-size:1.12rem;color:var(--ink);line-height:1.15;margin-top:4px}
+.ucard p{color:var(--muted);font-size:.88rem;flex:1}
+.ucard .foot{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--primary-dk)}
+.ucard.soon{opacity:.72} .ucard.soon:hover{transform:none;border-color:var(--line);box-shadow:var(--shadow)}
+.ucard .soonbadge{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9a6a08;background:var(--amber-soft);padding:4px 10px;border-radius:999px}
+
+/* notes drawer */
+.notes{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:2px solid var(--primary);
+  box-shadow:0 -20px 50px -24px rgba(15,60,50,.5);border-radius:20px 20px 0 0;padding:18px 22px 22px;
+  transform:translateY(102%);transition:transform .3s ease;max-height:46%;overflow-y:auto}
+.notes.show{transform:translateY(0)}
+.notes h4{font-family:var(--display);font-weight:700;color:var(--primary-dk);display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.notes .ncontent{font-size:.98rem;line-height:1.6;color:var(--ink)}
+.notes .ncontent b{color:var(--primary-dk)}
+
+.hidden{display:none!important}
+@media(max-width:560px){.bar .ttl small{display:none}.stage{padding:22px 16px}}
+.kbd{font-family:var(--body);font-size:.7rem;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted)}
+.hinttip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:.78rem;color:var(--faint);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow);white-space:nowrap}
+@media(max-width:640px){.hinttip{display:none}}
+</style>
+</head>
+<body data-theme="light">
+<div class="app">
+  <div class="bar">
+    <button class="home" id="homeBtn" title="Menu utama">
+      <span class="logo">PFA</span>
+      <span class="ttl" id="barTitle">Slaid Latihan PFA<small id="barSub">Latihan Guru · JPN Kedah</small></span>
+    </button>
+    <span class="spacer"></span>
+    <span class="counter hidden" id="counter">—</span>
+    <button class="tool hidden" id="notesBtn" title="Nota penyampai (N)">🗒️</button>
+    <button class="tool" id="themeBtn" title="Mod gelap (D)">🌙</button>
+    <button class="tool" id="fsBtn" title="Skrin penuh (F)">⛶</button>
+  </div>
+
+  <div class="stagewrap">
+    <div class="home" id="home"></div>
+    <div class="stage hidden" id="stage"></div>
+    <div class="notes" id="notes">
+      <h4>🗒️ Nota Penyampai</h4>
+      <div class="ncontent" id="notesContent"></div>
+    </div>
+  </div>
+
+  <div class="controls hidden" id="controls">
+    <button class="nav-btn ghost" id="prevBtn" title="Sebelum (←)">‹</button>
+    <div class="progress"><div class="fill" id="fill"></div></div>
+    <button class="nav-btn" id="nextBtn" title="Seterusnya (→)">›</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA — Unit & slaid (Train-the-Trainer)
+   Jenis slaid: title, objective, content, reveal, threeL,
+   sort, quiz, scenario, breath, takeaway, placeholder
+   ========================================================= */
+const DECK = [
+{ no:1, em:"🌱", title:"Pengenalan PFA", sub:"Apa, mengapa & untuk siapa", slides:[
+  {type:"title", em:"🌱", kicker:"Unit 1", h:"Pengenalan kepada Bantuan Psikologi Awal",
+   meta:["⏱️ ~25 minit","🎯 Asas konsep"], notes:"Buka dengan satu soalan ringkas kepada peserta: <b>“Pernahkah anda berdepan murid yang tiba-tiba menangis atau terdiam selepas sesuatu berlaku?”</b> Biarkan 2–3 peserta berkongsi. Tujuan unit ini ialah meletakkan asas — apa itu PFA dan apa yang ia BUKAN."},
+  {type:"objective", kicker:"Objektif Unit 1", h:"Di akhir unit ini, peserta dapat…",
+   items:["Menerangkan maksud PFA dengan ayat sendiri","Membezakan PFA daripada kaunseling & rawatan","Menyatakan mengapa guru berada di kedudukan terbaik untuk memberi PFA"],
+   notes:"Baca objektif secara ringkas. Tekankan bahawa PFA ialah kemahiran yang BOLEH dipelajari oleh semua guru — bukan hanya kaunselor."},
+  {type:"content", kicker:"1.1 Definisi", h:"Apa itu PFA?", lead:"PFA ialah respons membantu yang berperikemanusiaan kepada seseorang yang sedang menderita dan mungkin memerlukan sokongan.",
+   cards:[{e:"🛟",t:"Selamat",p:"Membantu murid rasa selamat & terlindung",a:1},{e:"🤍",t:"Tenang",p:"Menenangkan emosi yang bergelora",a:2},{e:"🔗",t:"Terhubung",p:"Menyambung dengan sokongan & orang dipercayai",a:3},{e:"🌅",t:"Berharap",p:"Memberi rasa harapan & arah ke hadapan",a:4}],
+   notes:"Definisi rasmi daripada WHO (2011). Empat kata kunci: <b>selamat, tenang, terhubung, berharap</b>. Minta peserta ingat empat perkataan ini — itulah ‘hasil’ yang kita mahu murid rasai selepas PFA, bukan ‘sembuh’ atau ‘selesai masalah’."},
+  {type:"reveal", kicker:"1.1 Fikir sejenak", h:"Mitos atau fakta?", q:"“PFA bermakna kita perlu buat murid bercerita semula apa yang berlaku supaya dia lega.”",
+   btn:"Dedah jawapan", ans:"<b>MITOS.</b> PFA TIDAK memaksa murid menceritakan kejadian. Memaksa bercerita boleh menyebabkan trauma semula. Tugas kita: hadir, dengar jika mereka mahu, dan pastikan mereka selamat.",
+   notes:"Ini salah faham paling biasa. Banyak guru fikir ‘membantu’ = ‘buat mereka luah’. Betulkan dengan tegas tapi lembut. Boleh kaitkan dengan pertolongan cemas fizikal: kita tak korek luka untuk ‘lega’ — kita lindungi & stabilkan dulu."},
+  {type:"content", kicker:"1.2 Konteks sekolah", h:"Mengapa guru, mengapa di sekolah?",
+   pts:["Murid habiskan sebahagian besar masa terjaga di sekolah — guru orang dewasa pertama yang nampak perubahan.","Kanak-kanak luah tekanan melalui tingkah laku & prestasi, bukan kata-kata.","Tindak balas awal yang betul mengurangkan risiko trauma berpanjangan."],
+   notes:"Tegaskan peranan strategik guru. Anda bukan ganti kaunselor — anda ialah ‘barisan pertama’. Satu sekolah dengan guru celik-PFA boleh bertindak pantas sebelum bantuan pakar tiba."},
+  {type:"quiz", kicker:"1.3 Semak pantas", qn:"Manakah paling tepat menggambarkan PFA?",
+   opts:["Sesi kaunseling formal oleh pakar","Pertolongan cemas untuk emosi yang boleh diberi guru terlatih","Diagnosis masalah kesihatan mental murid"], a:1,
+   fb:"PFA ialah sokongan awal & manusiawi — bukan kaunseling atau diagnosis. Sesiapa yang terlatih asas boleh memberikannya.",
+   notes:"Gunakan ini untuk mengukuhkan. Jika ramai pilih salah, ulang semula slaid definisi sebelum teruskan."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 1", h:"Tiga perkara utama",
+   items:["PFA = pertolongan cemas untuk emosi: selamat, tenang, terhubung, berharap.","Ia BUKAN kaunseling, diagnosis, atau memaksa bercerita.","Guru ialah barisan pertama — peranan anda penting."],
+   notes:"Tutup unit dengan minta peserta sebut satu perkataan yang mereka ingat. Sambung ke Unit 2: ‘Sekarang kita tahu APA itu PFA — mari belajar PRINSIP dan MODEL yang memandu tindakan kita.’"},
+]},
+
+{ no:2, em:"🧭", title:"Konsep & Prinsip Asas", sub:"Etika & model 3L", slides:[
+  {type:"title", em:"🧭", kicker:"Unit 2", h:"Konsep & Prinsip Asas PFA",
+   meta:["⏱️ ~30 minit","🎯 Etika & kerangka"], notes:"Unit ini beri ‘peta’ kepada peserta. Dua perkara: (1) prinsip etika ‘Jangan Memudaratkan’, dan (2) kerangka 3L yang akan didalami di Unit 4. Kekalkan ia ringan di sini — Unit 4 yang mendalam."},
+  {type:"objective", kicker:"Objektif Unit 2", h:"Di akhir unit ini, peserta dapat…",
+   items:["Menyatakan 3 prinsip etika PFA","Mengenali kerangka 3L: Lihat · Dengar · Hubung","Membezakan tindakan yang membantu vs memudaratkan"],
+   notes:"Objektif ringkas. Tekankan ‘Jangan Memudaratkan’ sebagai prinsip induk yang menaungi segalanya."},
+  {type:"threeL", kicker:"2.1 Kerangka", h:"Model 3L — tekan untuk teroka",
+   lead:"Tiga prinsip mudah ingat yang menjadi tulang belakang setiap tindakan PFA.",
+   notes:"Minta peserta TEKAN setiap kad dan baca kuat. Ini cuma pengenalan — beritahu mereka Unit 4 akan praktik setiap langkah. Mnemonik: ‘Lihat dulu, Dengar kemudian, baru Hubung.’"},
+  {type:"content", kicker:"2.2 Etika", h:"3 Prinsip: “Jangan Memudaratkan”",
+   cards:[{e:"🛡️",t:"Selamat",p:"Pastikan keselamatan fizikal & emosi. Lindungi murid daripada bahaya, orang ramai, atau aib.",a:1},
+          {e:"🤝",t:"Bermaruah",p:"Hormati murid. Jaga privasi & kerahsiaan. Jangan paksa, jangan menilai.",a:2},
+          {e:"🧭",t:"Bersesuaian",p:"Hormati budaya, agama, jantina & umur. Bertindak dalam batas peranan anda.",a:3}],
+   notes:"Beri contoh konkrit setiap satu. <b>Selamat:</b> jauhkan murid daripada kerumunan yang merakam. <b>Bermaruah:</b> jangan bincang kes murid di bilik guru. <b>Bersesuaian:</b> sentuhan/peluk ikut budaya & kebenaran."},
+  {type:"sort", kicker:"2.3 Aktiviti", h:"Membantu atau memudaratkan?", lead:"Tekan ✅ Membantu atau ⛔ Memudaratkan bagi setiap ayat.",
+   items:[
+     {t:"“Saya di sini bersama awak.”", say:true, fb:"Membantu — memberi rasa hadir & selamat."},
+     {t:"“Awak kena kuat, jangan menangis.”", say:false, fb:"Memudaratkan — menafikan perasaan murid."},
+     {t:"“Tak mengapa kalau belum mahu bercerita.”", say:true, fb:"Membantu — menghormati kesediaan murid."},
+     {t:"“Orang lain lagi teruk daripada awak.”", say:false, fb:"Memudaratkan — membandingkan & memperkecil."}],
+   notes:"Aktiviti interaktif. Biar peserta cuba sendiri/berpasangan. Selepas selesai, tanya: ‘Apa corak yang anda perasan?’ — jawapan: ayat membantu MENGESAHKAN perasaan; ayat memudaratkan MENAFIKAN atau MENILAI."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 2", h:"Tiga perkara utama",
+   items:["Prinsip induk: Jangan Memudaratkan (Selamat · Bermaruah · Bersesuaian).","Kerangka 3L: Lihat → Dengar → Hubung.","Ayat yang mengesahkan perasaan membantu; yang menilai memudaratkan."],
+   notes:"Sambung ke Unit 3: ‘Kita ada prinsip & model — tapi BILA sebenarnya PFA diperlukan? Mari kenal pasti situasi & tanda.’"},
+]},
+
+{ no:3, em:"📍", title:"Bila & Di Mana", sub:"Mengenal pasti keperluan", slides:[
+  {type:"title", em:"📍", kicker:"Unit 3", h:"Bila & Di Mana PFA Diperlukan di Sekolah",
+   meta:["⏱️ ~25 minit","🎯 Pengesanan"], notes:"Fokus unit: kemahiran ‘LIHAT’ dalam praktik — mengenal pasti situasi & tanda. Mulakan dengan tanya peserta jenis krisis yang pernah berlaku di sekolah mereka (tanpa nama)."},
+  {type:"objective", kicker:"Objektif Unit 3", h:"Di akhir unit ini, peserta dapat…",
+   items:["Menyenaraikan situasi krisis lazim di sekolah","Mengenal pasti tanda murid yang memerlukan PFA","Memahami bahawa tidak semua murid perlukan PFA"],
+   notes:"Tekankan poin ketiga — elak ‘over-helping’. Kebanyakan murid pulih dengan sokongan biasa; kita fokus yang menunjukkan tekanan ketara."},
+  {type:"content", kicker:"3.1 Situasi", h:"Bila krisis berlaku",
+   cards:[{e:"🕯️",t:"Kehilangan",p:"Kematian murid, guru, atau ahli keluarga",a:4},
+          {e:"🌊",t:"Bencana",p:"Banjir, kebakaran, ribut yang menjejaskan murid",a:2},
+          {e:"⚠️",t:"Keganasan",p:"Buli teruk, kemalangan, gangguan",a:3},
+          {e:"🏠",t:"Krisis keluarga",p:"Penceraian, keganasan rumah, kehilangan punca rezeki",a:1}],
+   notes:"Boleh kongsi: krisis tak semestinya ‘besar & umum’ — krisis peribadi seorang murid (cth. keganasan rumah) sama pentingnya. PFA boleh diberi di mana sahaja yang selamat & agak tenang."},
+  {type:"reveal", kicker:"3.2 Fikir sejenak", h:"Murid mana yang mudah terlepas pandang?",
+   q:"Dalam satu kelas selepas kejadian, siapa yang biasanya kita TERLEPAS untuk bantu?",
+   btn:"Dedah jawapan", ans:"<b>Murid yang diam & menyendiri.</b> Kita cenderung beri perhatian kepada yang menangis kuat, tetapi murid yang ‘membeku’, terlalu senyap, atau ‘nampak okey’ selalunya yang paling memerlukan perhatian.",
+   notes:"Poin kritikal. Latih ‘mata’ peserta — tekanan tidak selalu kelihatan. Galakkan mereka imbas seluruh kelas, bukan hanya yang paling jelas."},
+  {type:"content", kicker:"3.2 Tanda amaran", h:"Tanda murid mungkin perlukan PFA",
+   pts:["Emosi: menangis berpanjangan, terkejut/membeku, sangat takut, marah meledak.","Tingkah laku: menyendiri, prestasi jatuh, tidak hadir mendadak.","Fizikal: sakit kepala/perut tanpa sebab, sukar tidur (dilaporkan)."],
+   notes:"Ingatkan: satu tanda tunggal belum tentu krisis. Cari PERUBAHAN daripada kebiasaan murid & gabungan beberapa tanda yang berterusan."},
+  {type:"scenario", kicker:"3.3 Senario", tag:"Sekolah Rendah", h:"Praktik pengesanan",
+   sit:"Seminggu selepas banjir, seorang murid Tahun 3 yang biasanya ceria menjadi sangat senyap, tidak mahu bermain, dan dua kali mengadu sakit perut. Tiada masalah perubatan dikesan.",
+   btn:"Lihat panduan",
+   guide:[["Lihat",["Kenal pasti perubahan ketara daripada kebiasaan murid","Gabungan tanda: senyap + menarik diri + aduan fizikal"]],["Langkah awal",["Dekati dengan tenang, beri ruang selamat","Maklumkan GBK untuk pemantauan"]]],
+   notes:"Minta peserta kenal pasti tanda DAHULU sebelum dedah panduan. Tekankan: aduan fizikal berulang tanpa sebab perubatan sering merupakan ekspresi tekanan pada kanak-kanak."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 3", h:"Tiga perkara utama",
+   items:["Krisis sekolah: kehilangan, bencana, keganasan, krisis keluarga.","Cari PERUBAHAN & gabungan tanda yang berterusan.","Jangan terlepas murid yang diam — bukan hanya yang menangis."],
+   notes:"Sambung ke Unit 4: ‘Kita dah boleh MENGESAN. Sekarang — apa yang kita BUAT? Mari dalami Model 3L langkah demi langkah.’"},
+]},
+
+{ no:4, em:"🤝", title:"Tindakan Teras — Model 3L", sub:"Sedia · Lihat · Dengar · Hubung", slides:[
+  {type:"title", em:"🤝", kicker:"Unit 4", h:"Tindakan Teras PFA — Model 3L",
+   meta:["⏱️ ~40 minit","🎯 Kemahiran praktik"], notes:"Ini unit ‘jantung’ modul. Banyakkan praktik & main peranan. Beritahu peserta: di akhir unit ini mereka akan tahu betul-betul APA nak buat, langkah demi langkah."},
+  {type:"objective", kicker:"Objektif Unit 4", h:"Di akhir unit ini, peserta dapat…",
+   items:["Melaksanakan persiapan (SEDIA) sebelum bertindak","Mengaplikasi 3L: Lihat, Dengar, Hubung dalam urutan","Menggunakan teknik menenangkan asas"],
+   notes:"Tekankan urutan: SEDIA dulu (diri sendiri & persekitaran), barulah dekati murid."},
+  {type:"content", kicker:"4.0 Persediaan", h:"SEDIA — sebelum mendekati",
+   cards:[{e:"📋",t:"Maklumat",p:"Dapatkan fakta tepat tentang apa yang berlaku",a:2},
+          {e:"🧯",t:"Keselamatan",p:"Pastikan kawasan selamat & tahu di mana bantuan",a:1},
+          {e:"🫁",t:"Tenangkan diri",p:"Anda tak boleh tenangkan orang jika sendiri panik",a:3}],
+   notes:"Poin penting yang sering dilupakan: <b>tenangkan diri sendiri dahulu.</b> Demo pernafasan ringkas (lihat slaid widget nanti). Analogi penerbangan: pakai topeng oksigen sendiri dulu."},
+  {type:"content", kicker:"4.1 Lihat", h:"👀 LIHAT — menilai keadaan",
+   pts:["Adakah keadaan selamat? Ada bahaya masih wujud?","Siapa ada keperluan asas mendesak (cedera, perlindungan)?","Siapa menunjukkan tekanan emosi serius — termasuk yang diam?"],
+   notes:"Imbas dengan tenang, jangan tergesa. Keselamatan dahulu, kemudian keperluan asas, kemudian tekanan emosi."},
+  {type:"content", kicker:"4.2 Dengar", h:"👂 DENGAR — dekati & tenangkan",
+   pts:["Perkenalkan diri dengan tenang; dapatkan kebenaran.","Duduk setaraf; penuhi keperluan asas (air, tempat).","Dengar tanpa memaksa; sahkan perasaan tanpa menilai."],
+   notes:"Demo postur: duduk setaraf dengan murid (terutama kanak-kanak), suara lembut & perlahan. Tekankan: berdiam diri itu OK — tak perlu isi setiap kesunyian dengan kata-kata."},
+  {type:"content", kicker:"4.3 Hubung", h:"🔗 HUBUNG — sambungkan sokongan",
+   pts:["Selesaikan keperluan segera satu demi satu.","Beri maklumat tepat & sesuai umur — jangan beri yang tak pasti.","Sambung semula dengan orang dipercayai; rujuk jika perlu."],
+   notes:"‘Hubung’ tak bermakna selesaikan semua masalah — ia bermakna menyambungkan murid dengan sokongan yang betul. Jangan tinggalkan murid berisiko keseorangan."},
+  {type:"breath", kicker:"4.2 Alat", h:"Teknik menenangkan — cuba sekarang",
+   lead:"Demonstrasikan kepada peserta. Boleh diguna untuk diri sendiri (SEDIA) atau bersama murid.",
+   notes:"Hentikan bercakap & buat bersama-sama peserta selama 1 pusingan. Selepas itu bincang: bila sesuai guna dengan murid (bila mereka panik/hiperventilasi) dan bila tidak (jangan paksa)."},
+  {type:"scenario", kicker:"4.4 Senario", tag:"Sekolah Menengah", h:"Aplikasi 3L",
+   sit:"Selepas berita kematian seorang guru, anda menjumpai murid Tingkatan 2 menangis bersendirian di tangga. Dia menggeletar dan sukar bernafas.",
+   btn:"Lihat panduan 3L",
+   guide:[["Lihat",["Murid selamat secara fizikal? Ada keperluan segera?","Tanda tekanan tinggi: menggeletar, sukar bernafas"]],["Dengar",["Dekati tenang, perkenalkan diri, bawa ke tempat tenang","Bantu bernafas perlahan; sahkan perasaan"]],["Hubung",["Maklumkan GBK & keluarga","Pastikan tidak keseorangan; pantau susulan"]]],
+   notes:"Aktiviti puncak unit. Boleh jadikan main peranan berpasangan: seorang murid, seorang guru. Pemerhati guna senarai 3L untuk maklum balas. Dedah panduan hanya selepas cubaan."},
+  {type:"quiz", kicker:"4.4 Semak", qn:"Apakah perkara PERTAMA dalam urutan tindakan PFA?",
+   opts:["Terus dekati & pujuk murid bercerita","SEDIA — pastikan diri & kawasan selamat dahulu","Hubungi ibu bapa serta-merta"], a:1,
+   fb:"SEDIA dahulu: maklumat tepat, kawasan selamat, dan tenangkan diri sendiri — barulah LIHAT, DENGAR, HUBUNG.",
+   notes:"Jika peserta pilih ‘dekati & pujuk bercerita’, kaitkan semula dengan mitos di Unit 1."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 4", h:"Tiga perkara utama",
+   items:["Urutan: SEDIA → Lihat → Dengar → Hubung.","Tenangkan diri sendiri dahulu sebelum menenangkan murid.","‘Hubung’ = sambung dengan sokongan, bukan selesaikan semua masalah."],
+   notes:"Ini penutup template contoh. Beritahu peserta: Unit 5–12 akan meneruskan dengan reaksi ikut umur, komunikasi, kes kritikal, rujukan, dan jaga diri."},
+]},
+
+{ no:5, em:"👧", title:"Reaksi Ikut Umur", sub:"Rendah & menengah", slides:[
+  {type:"title", em:"👧", kicker:"Unit 5", h:"Reaksi & Pendekatan Mengikut Peringkat Umur",
+   meta:["⏱️ ~30 minit","🎯 Perkembangan murid"], notes:"Inti unit: pendekatan PFA mesti DISESUAIKAN ikut umur. Mulakan dengan tanya: ‘Adakah cara kita pujuk budak 7 tahun sama dengan remaja 16 tahun?’ Jawapannya jelas tidak — dan unit ini menerangkan kenapa."},
+  {type:"objective", kicker:"Objektif Unit 5", h:"Di akhir unit ini, peserta dapat…",
+   items:["Menjelaskan mengapa reaksi berbeza ikut umur","Mengenali reaksi lazim murid rendah & menengah","Menyesuaikan teknik komunikasi mengikut umur"],
+   notes:"Tekankan: tiada satu pendekatan untuk semua. Umur & tahap perkembangan menentukan cara terbaik membantu."},
+  {type:"content", kicker:"5.1 Asas", h:"Mengapa reaksi berbeza?", lead:"Tahap perkembangan kognitif & emosi mempengaruhi cara murid memahami dan bertindak balas terhadap tekanan.",
+   pts:["Kanak-kanak kecil belum faham sepenuhnya konsep seperti kematian atau kekal.","Mereka luah tekanan melalui tingkah laku & tubuh, bukan kata-kata.","Remaja lebih faham, tetapi bergelut dengan identiti, maruah & rakan sebaya."],
+   notes:"Beri contoh: budak 6 tahun mungkin tanya ‘bila dia balik?’ berulang kali kerana belum faham kekekalan kematian — itu normal, bukan degil."},
+  {type:"content", kicker:"5.2 Sekolah Rendah (6–8)", h:"Reaksi & cara membantu",
+   cards:[{e:"😰",t:"Takut berpisah",p:"Beri kepastian; pastikan orang dewasa dipercayai berdekatan",a:1},
+          {e:"🍼",t:"Kembali tabiat lama",p:"Jangan tegur/malukan; bersikap sabar & menerima",a:2},
+          {e:"🤕",t:"Sakit perut/kepala",p:"Tenangkan; penuhi keperluan fizikal",a:3},
+          {e:"❓",t:"Soalan berulang",p:"Jawab ringkas, jujur & konsisten",a:4}],
+   notes:"Regresi (cth. kencing malam semula) ialah reaksi tekanan yang normal pada kanak-kanak. Tindak balas guru: sabar & terima, bukan menegur."},
+  {type:"content", kicker:"5.2 Sekolah Rendah (9–12)", h:"Reaksi & cara membantu",
+   cards:[{e:"😔",t:"Rasa bersalah",p:"Yakinkan ini bukan salah mereka",a:1},
+          {e:"📉",t:"Prestasi jatuh",p:"Kurangkan tekanan akademik; beri rutin menstabilkan",a:2},
+          {e:"🛡️",t:"Bimbang keselamatan",p:"Beri kepastian tentang langkah keselamatan diambil",a:3},
+          {e:"🗣️",t:"Banyak bertanya",p:"Jawab jujur; ‘saya tak pasti’ tidak mengapa",a:4}],
+   notes:"Pada umur ini mereka mula menyalahkan diri. Pembetulan lembut & rutin yang stabil sangat membantu."},
+  {type:"content", kicker:"5.2 Teknik", h:"Komunikasi dengan kanak-kanak",
+   pts:["Guna bahasa mudah & ayat pendek; elak istilah teknikal.","Benarkan luah melalui lukisan, main & bercerita — bukan hanya bercakap.","Jujur tetapi sesuai umur; jangan beri butiran menakutkan.","Kekalkan rutin harian — rutin memberi rasa selamat."],
+   notes:"Demo: minta peserta cuba terangkan ‘kenapa sekolah ditutup sebab banjir’ kepada budak 7 tahun dalam 2 ayat mudah."},
+  {type:"content", kicker:"5.3 Remaja (13–17)", h:"Reaksi & cara membantu",
+   cards:[{e:"🚪",t:"Menarik diri",p:"Hormati ruang, tetapi kekal hadir & boleh dicapai",a:1},
+          {e:"😤",t:"Marah/memberontak",p:"Jangan balas marah; akui kemarahan sebagai sah",a:4},
+          {e:"⚡",t:"Tingkah laku berisiko",p:"Pantau keselamatan; rujuk GBK jika berisiko",a:3},
+          {e:"🎭",t:"‘Berlagak okey’",p:"Hargai kekuatan, tetapi terus tawarkan sokongan",a:2}],
+   notes:"Remaja sering sembunyi tekanan di sebalik kemarahan atau sikap ‘okey’. Jangan tertipu — terus hadir & tawar sokongan tanpa memaksa."},
+  {type:"content", kicker:"5.3 Teknik", h:"Komunikasi dengan remaja",
+   pts:["Layan sebagai individu hampir dewasa; elak nada merendah.","Jaga privasi & kerahsiaan; terangkan had kerahsiaan (cth. risiko nyawa).","Dengar lebih daripada bercakap; elak ceramah & nasihat melimpah.","Libatkan rakan sebaya positif sebagai sokongan apabila sesuai."],
+   notes:"‘Had kerahsiaan’ penting: beritahu remaja anda akan rahsiakan KECUALI ada bahaya kepada nyawa — ini membina kepercayaan jujur."},
+  {type:"quiz", kicker:"5.4 Semak", qn:"Murid Tahun 1 mula kencing malam semula selepas banjir. Tindakan terbaik guru?",
+   opts:["Tegur supaya dia berhenti","Bersikap sabar & menerima tanpa memalukan","Abaikan kerana ia perkara kecil"], a:1,
+   fb:"Regresi kepada tabiat lama ialah reaksi normal terhadap tekanan. Sabar & penerimaan membantu; menegur memburukkan keadaan.",
+   notes:"Kukuhkan konsep regresi sebagai reaksi normal, bukan masalah disiplin."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 5", h:"Tiga perkara utama",
+   items:["Reaksi berbeza ikut peringkat umur — sesuaikan pendekatan.","Kanak-kanak: bahasa mudah, lukisan/main, kekalkan rutin.","Remaja: hormati ruang & privasi, dengar tanpa berceramah."],
+   notes:"Sambung ke Unit 6: ‘Apa pun umurnya, satu kemahiran kekal teras — cara kita bercakap & mendengar.’"},
+]},
+
+{ no:6, em:"💬", title:"Kemahiran Komunikasi", sub:"Mendengar & bertutur", slides:[
+  {type:"title", em:"💬", kicker:"Unit 6", h:"Kemahiran Komunikasi PFA",
+   meta:["⏱️ ~30 minit","🎯 Mendengar & bertutur"], notes:"Unit kemahiran ‘halus’ tetapi paling kerap diguna. Banyakkan praktik berpasangan. Mula: ‘Kadang kala apa yang kita TAK cakap lebih penting daripada apa yang kita cakap.’"},
+  {type:"objective", kicker:"Objektif Unit 6", h:"Di akhir unit ini, peserta dapat…",
+   items:["Mengamalkan kemahiran mendengar aktif","Memilih ayat yang menyokong, bukan menilai","Menyesuaikan komunikasi mengikut umur murid"],
+   notes:"Tiga objektif praktikal. Akan ada aktiviti susun untuk menguji pilihan ayat."},
+  {type:"content", kicker:"6.1 Mendengar aktif", h:"Lima tonggak mendengar aktif",
+   pts:["Beri tumpuan penuh — simpan telefon, hadapkan badan.","Tunjukkan anda mendengar (angguk, ‘ya’, ‘saya dengar’).","Pantulkan perasaan: ‘Nampaknya awak rasa sangat takut tadi.’","Benarkan kesunyian — jangan tergesa mengisi.","Jangan memotong atau menukar kepada cerita sendiri."],
+   notes:"Demo ‘memantulkan perasaan’ — ini kemahiran paling berkuasa. Ia berbeza daripada memberi nasihat; ia hanya mencerminkan apa yang murid rasa."},
+  {type:"content", kicker:"6.2 Sesuaikan umur", h:"Ringkasan ikut umur",
+   cards:[{e:"🧒",t:"Dengan kanak-kanak",p:"Bahasa mudah, lukisan & main, jujur sesuai umur, kekalkan rutin",a:1},
+          {e:"🧑",t:"Dengan remaja",p:"Hormat & privasi, dengar > bercakap, elak ceramah, libatkan rakan",a:2}],
+   notes:"Imbas semula daripada Unit 5 dalam bentuk ringkas — pengukuhan."},
+  {type:"sort", kicker:"6.3 Aktiviti", h:"Ayat menyokong atau memudaratkan?", lead:"Tekan ✅ Membantu atau ⛔ Memudaratkan bagi setiap ayat.",
+   items:[{t:"“Ceritakan bila awak dah bersedia.”", say:true, fb:"Membantu — menghormati kesediaan murid."},
+          {t:"“Jangan cengeng, itu perkara biasa.”", say:false, fb:"Memudaratkan — memperkecil perasaan."},
+          {t:"“Saya dengar awak. Itu memang sukar.”", say:true, fb:"Membantu — mengesahkan & menunjukkan empati."},
+          {t:"“Kenapa awak tak cakap awal-awal?”", say:false, fb:"Memudaratkan — menyalahkan murid."}],
+   notes:"Selepas aktiviti, tanya corak: ayat membantu MENGESAHKAN & memberi ruang; ayat memudaratkan MENILAI, MEMPERKECIL, atau MENYALAHKAN."},
+  {type:"reveal", kicker:"6.3 Fikir sejenak", h:"Bila murid berdiam diri",
+   q:"Murid berdiam diri panjang semasa anda bersamanya. Apa anda buat?",
+   btn:"Dedah jawapan", ans:"<b>Benarkan kesunyian.</b> Anda tak perlu mengisi setiap ruang. Kehadiran tenang anda sudah menenangkan. Beri isyarat anda ada (‘Saya di sini’) dan tunggu tanpa memaksa.",
+   notes:"Ramai guru tidak selesa dengan kesunyian & cuba mengisinya. Latih mereka untuk selesa berdiam — itu hadiah kepada murid."},
+  {type:"quiz", kicker:"6.4 Semak", qn:"Apakah maksud ‘memantulkan perasaan’?",
+   opts:["Memberi nasihat untuk selesaikan masalah","Menyebut semula perasaan murid untuk tunjuk anda faham","Menceritakan pengalaman anda yang serupa"], a:1,
+   fb:"Memantulkan perasaan (cth. ‘Nampaknya awak takut’) menunjukkan anda mendengar & memahami, tanpa menilai.",
+   notes:"Bezakan dengan jelas daripada ‘memberi nasihat’ — banyak guru keliru."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 6", h:"Tiga perkara utama",
+   items:["Mendengar aktif: tumpuan penuh, pantul perasaan, benarkan kesunyian.","Pilih ayat yang mengesahkan, bukan menilai atau menyalahkan.","Sesuaikan gaya komunikasi mengikut umur murid."],
+   notes:"Sambung ke Unit 7: ‘Kita dah tahu apa yang BAIK dikatakan — sekarang mari pastikan apa yang patut DIELAKKAN.’"},
+]},
+
+{ no:7, em:"🚫", title:"Yang TIDAK Boleh Dibuat", sub:"Elak memudaratkan", slides:[
+  {type:"title", em:"🚫", kicker:"Unit 7", h:"Perkara yang TIDAK Boleh Dilakukan",
+   meta:["⏱️ ~20 minit","🎯 Jangan memudaratkan"], notes:"Unit pendek tetapi kritikal. Ramai kesilapan datang daripada niat baik. Mula: ‘Niat baik sahaja tidak memadai — cara mesti betul.’"},
+  {type:"objective", kicker:"Objektif Unit 7", h:"Di akhir unit ini, peserta dapat…",
+   items:["Mengenal pasti tindakan yang memudaratkan","Memahami sebab di sebalik setiap ‘jangan’","Mengelak kesilapan lazim yang berniat baik"],
+   notes:"Tekankan: setiap ‘jangan’ ada sebab — bukan peraturan kosong."},
+  {type:"content", kicker:"7.1 Empat utama", h:"Empat ‘jangan’ teratas",
+   cards:[{e:"🗣️",t:"Jangan paksa bercerita",p:"Biarkan murid berkongsi ikut kesediaan sendiri",a:4},
+          {e:"⚖️",t:"Jangan menilai/banding",p:"Elak ‘orang lain lagi teruk’",a:3},
+          {e:"🤞",t:"Jangan janji kosong",p:"Elak ‘semua akan okey’ yang anda tak boleh jamin",a:2},
+          {e:"🔇",t:"Jangan sebar cerita",p:"Jaga privasi & kerahsiaan murid",a:1}],
+   notes:"Bincang setiap satu dengan contoh. ‘Janji kosong’ merosakkan kepercayaan apabila tidak ditepati."},
+  {type:"content", kicker:"7.1 Lagi", h:"‘Jangan’ yang lain",
+   pts:["Jangan beri maklumat palsu atau yang anda tak pasti.","Jangan sentuh murid tanpa kebenaran, terutama isu sensitif.","Jangan diagnos/label (‘trauma’, ‘depresi’) — itu tugas pakar.","Jangan abaikan keselamatan diri atau bertindak di luar peranan."],
+   notes:"‘Diagnos/label’ kerap berlaku tanpa sedar — guru kata ‘budak ni memang trauma’. Ingatkan: kita menyokong, bukan mendiagnos."},
+  {type:"reveal", kicker:"7.2 Fikir sejenak", h:"Niat baik, kesan buruk",
+   q:"Seorang guru berkata kepada murid yang ibunya baru meninggal: ‘Sabar ya, mak awak sekarang dah bahagia, jangan sedih.’ Apa masalahnya?",
+   btn:"Dedah jawapan", ans:"Walaupun berniat baik, ayat ini <b>menafikan kesedihan</b> murid & menyuruhnya berhenti sedih. Lebih baik: ‘Saya turut bersedih. Tak mengapa untuk rasa sedih — saya di sini.’",
+   notes:"Contoh budaya yang biasa. Sahkan bahawa niat memujuk itu baik, tetapi kesannya menutup ruang murid untuk berduka."},
+  {type:"quiz", kicker:"7.3 Semak", qn:"Manakah TINDAKAN yang patut dielakkan dalam PFA?",
+   opts:["Mengesahkan perasaan murid","Memberi label ‘murid ini trauma’","Memastikan murid selamat"], a:1,
+   fb:"Memberi diagnosis/label ialah tugas pakar, bukan pemberi PFA. Kita menyokong, bukan mendiagnos.",
+   notes:"Pengukuhan ringkas sebelum tutup unit."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 7", h:"Tiga perkara utama",
+   items:["Jangan paksa bercerita, menilai, atau beri janji kosong.","Jangan diagnos atau melabel — itu tugas pakar.","Niat baik tak memadai — cara mesti betul."],
+   notes:"Sambung ke Unit 8: ‘Setakat ini kes biasa. Sekarang — bagaimana jika nyawa murid dalam bahaya?’"},
+]},
+
+{ no:8, em:"🆘", title:"Kes Berisiko Tinggi", sub:"Protokol kecemasan", slides:[
+  {type:"title", em:"🆘", kicker:"Unit 8", h:"Pengurusan Kes Berisiko Tinggi",
+   meta:["⏱️ ~35 minit","🎯 Protokol kecemasan"], notes:"TOPIK SENSITIF. Mulakan dengan amaran lembut kepada peserta bahawa unit ini menyentuh bunuh diri & mencederakan diri; jika sesiapa terkesan secara peribadi, mereka boleh berehat & talian bantuan tersedia (Unit 9). Kekalkan nada tenang & berkecuali. JANGAN bincang kaedah — fokus pada tindakan membantu."},
+  {type:"objective", kicker:"Objektif Unit 8", h:"Di akhir unit ini, peserta dapat…",
+   items:["Mengenal tanda amaran bunuh diri / mencederakan diri","Melaksanakan protokol tindakan segera","Mengetahui bila & bagaimana merujuk kes kritikal"],
+   notes:"Tegaskan: matlamat kita ialah memastikan keselamatan & menyambung dengan bantuan pakar — bukan ‘merawat’ sendiri."},
+  {type:"content", kicker:"8.1 Tanda amaran", h:"Tanda yang perlu diberi perhatian",
+   pts:["Menyatakan keinginan untuk mati/hilang, atau rasa menjadi beban.","Putus harapan; perubahan mood atau tingkah laku yang drastik.","Memberi barang kesayangan; ucapan ‘selamat tinggal’ yang luar biasa.","Pengasingan diri secara mendadak."],
+   notes:"Ambil SEMUA kenyataan tentang mahu mati secara serius — jangan andai ‘cari perhatian’. Lebih baik bertindak & silap daripada terlepas."},
+  {type:"content", kicker:"8.2 Protokol", h:"Tindakan segera — JANGAN tunggu",
+   pts:["1. Jangan tinggalkan murid keseorangan — kekal bersama mereka.","2. Bercakap dengan tenang & terbuka; ambil serius.","3. Pastikan persekitaran selamat; jauhkan apa yang boleh memudaratkan.","4. Rujuk SEGERA (GBK/Pegawai Psikologi/pentadbir); hubungi ibu bapa & 999 jika perlu.","5. Dokumentasikan tindakan mengikut prosedur sekolah."],
+   notes:"Lima langkah ini ialah ‘otot ingatan’ yang peserta mesti hafal. Boleh dijadikan kad poket. Tekankan langkah 1 — kehadiran berterusan menyelamatkan."},
+  {type:"reveal", kicker:"8.2 Mitos", h:"Mitos atau fakta?",
+   q:"“Kalau kita tanya terus sama ada murid berfikir untuk membunuh diri, kita akan beri dia idea itu.”",
+   btn:"Dedah jawapan", ans:"<b>MITOS.</b> Bertanya dengan tenang & ambil berat TIDAK menambah risiko — malah ia membuka ruang untuk murid berkongsi & mendapat bantuan.",
+   notes:"Salah faham yang menyebabkan ramai dewasa teragak-agak bertanya. Betulkan dengan tegas — bertanya ialah tindakan ambil berat, bukan bahaya."},
+  {type:"content", kicker:"8.3 Kes lain", h:"Dua situasi khas",
+   cards:[{e:"👨‍👩‍👧",t:"Berpisah keluarga",p:"Jaga keselamatan; kekalkan bersama orang dipercayai; elak janji tak pasti",a:1},
+          {e:"🔁",t:"Trauma berterusan",p:"Jika tekanan berterusan/bertambah teruk, rujuk sokongan profesional",a:3}],
+   notes:"Pantau jangka panjang: perubahan tidur, makan, & hubungan sosial yang berterusan ialah tanda rujukan diperlukan."},
+  {type:"scenario", kicker:"8.4 Senario", tag:"Sekolah Menengah", h:"Tindak balas kes kritikal",
+   sit:"Seorang murid Tingkatan 4 menulis dalam buku latihan: ‘Saya rasa semua orang lebih baik tanpa saya.’ Guru subjek memberitahu anda.",
+   btn:"Lihat panduan",
+   guide:[["Segera",["Jangan tinggalkan murid keseorangan; pastikan dia selamat"]],
+          ["Bertanya & dengar",["Tanya secara langsung & tenang tentang fikirannya — ini tidak menambah risiko","Dengar tanpa menghukum; ambil serius"]],
+          ["Rujuk & rekod",["Maklumkan GBK/Pegawai Psikologi & ibu bapa segera","Dail talian bantuan jika perlu; dokumentasikan tindakan"]]],
+   notes:"Boleh dijadikan main peranan, tetapi berhati-hati — pilih pasangan yang selesa. Dedah panduan selepas cubaan. Tegaskan semula: rujuk SEGERA."},
+  {type:"quiz", kicker:"8.4 Semak", qn:"Jika murid menunjukkan tanda berisiko bunuh diri, tindakan PERTAMA ialah…",
+   opts:["Suruh dia balik berehat dahulu","Jangan tinggalkan dia keseorangan & rujuk segera","Tunggu lihat jika ia berlalu sendiri"], a:1,
+   fb:"Keselamatan dahulu: kekal bersama murid, pastikan selamat, dan rujuk SEGERA.",
+   notes:"Pengukuhan langkah 1 protokol."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 8", h:"Tiga perkara utama",
+   items:["Bertanya dengan tenang TIDAK menambah risiko — ia menunjukkan ambil berat.","Protokol: jangan tinggalkan sendiri → selamatkan → rujuk SEGERA → rekod.","Kes kritikal sentiasa melebihi peranan PFA — rujuk pakar.","Jika anda sendiri terkesan, dapatkan sokongan (talian di Unit 9)."],
+   notes:"Tutup dengan tenang. Ingatkan peserta menjaga emosi sendiri selepas membincangkan topik berat ini."},
+]},
+
+{ no:9, em:"🔗", title:"Rujukan & Sokongan", sub:"Laluan & talian", slides:[
+  {type:"title", em:"🔗", kicker:"Unit 9", h:"Laluan Rujukan & Sokongan",
+   meta:["⏱️ ~20 minit","🎯 Sistem sokongan"], notes:"Unit ini memberi peserta ‘peta jalan’ — ke mana hendak menyalurkan kes. Tegaskan: mengetahui bila & kepada siapa merujuk sama penting dengan memberi PFA itu sendiri."},
+  {type:"objective", kicker:"Objektif Unit 9", h:"Di akhir unit ini, peserta dapat…",
+   items:["Mengenal aras rujukan dalam sistem sekolah","Mengetahui bila perlu merujuk","Mengenal talian bantuan utama"],
+   notes:"Galakkan setiap sekolah memetakan ‘siapa GBK & Pegawai Psikologi kami’ sebagai tindakan susulan."},
+  {type:"content", kicker:"9.1 Aras rujukan", h:"Empat aras sokongan",
+   cards:[{e:"1️⃣",t:"Guru terlatih PFA",p:"Beri PFA awal, mengesan & merujuk",a:1},
+          {e:"2️⃣",t:"GBK",p:"Saringan & sokongan kaunseling sekolah",a:2},
+          {e:"3️⃣",t:"Pegawai Psikologi PPD/JPN",p:"Intervensi & kes kompleks",a:3},
+          {e:"4️⃣",t:"KKM / Hospital",p:"Penilaian & rawatan klinikal",a:4}],
+   notes:"Tunjukkan ia satu kesinambungan — bukan ‘lempar & lupa’. Guru kekal menyokong walaupun selepas merujuk."},
+  {type:"content", kicker:"9.2 Bila merujuk", h:"Petunjuk untuk merujuk",
+   pts:["Risiko bunuh diri / mencederakan diri — SEGERA.","Tekanan teruk yang tidak reda atau bertambah.","Tanda penderaan, keganasan, atau pengabaian.","Keperluan melebihi peranan & kemampuan anda."],
+   notes:"Bila ragu — rujuk. Lebih baik dirujuk awal daripada terlewat."},
+  {type:"content", kicker:"9.3 Talian", h:"Talian bantuan utama (Malaysia)",
+   cards:[{e:"🚨",t:"Kecemasan · 999",p:"Nyawa dalam bahaya — polis / ambulans",a:4},
+          {e:"💚",t:"Talian HEAL · 15555",p:"Krisis kesihatan mental (KKM)",a:1},
+          {e:"📞",t:"Talian Kasih · 15999",p:"24 jam · penderaan & sokongan emosi",a:2},
+          {e:"🧸",t:"Buddy Bear · 1-800-18-2327",p:"Khas kanak-kanak & remaja",a:3}],
+   notes:"Sahkan nombor sebelum diedarkan kerana perkhidmatan boleh berubah. Cadangkan peserta simpan nombor dalam telefon. Befrienders KL: 03-7627 2929 (24 jam)."},
+  {type:"quiz", kicker:"9.4 Semak", qn:"Kes murid berisiko bunuh diri patut dirujuk kepada…",
+   opts:["Hanya guru kelas","Aras lebih tinggi SEGERA (GBK/Psikologi) + bantuan kecemasan","Tunggu mesyuarat panitia"], a:1,
+   fb:"Kes kritikal perlu rujukan segera ke aras lebih tinggi & talian kecemasan — jangan ditangguh.",
+   notes:"Pengukuhan keutamaan & kepantasan rujukan."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 9", h:"Tiga perkara utama",
+   items:["Aras rujukan: Guru → GBK → Pegawai Psikologi → KKM/Hospital.","Rujuk segera untuk risiko nyawa, penderaan, atau tekanan teruk.","Hafal talian utama: 999, HEAL 15555, Talian Kasih 15999."],
+   notes:"Sambung ke Unit 10: ‘Kita banyak bercakap tentang menjaga murid — sekarang, siapa yang jaga ANDA?’"},
+]},
+
+{ no:10, em:"🌿", title:"Penjagaan Diri", sub:"Untuk penyedia PFA", slides:[
+  {type:"title", em:"🌿", kicker:"Unit 10", h:"Penjagaan Diri Penyedia PFA",
+   meta:["⏱️ ~20 minit","🎯 Kesejahteraan guru"], notes:"Unit yang sering diabaikan tetapi penting. Mula: ‘Anda tak boleh menuang dari cawan yang kosong.’ Sahkan bahawa membantu orang dalam krisis memang melelahkan emosi — itu normal."},
+  {type:"objective", kicker:"Objektif Unit 10", h:"Di akhir unit ini, peserta dapat…",
+   items:["Memahami mengapa penjagaan diri sebahagian tugas","Mengamalkan strategi sebelum, semasa & selepas","Mengenal tanda keletihan emosi sendiri"],
+   notes:"Normalkan penjagaan diri — ia bukan tanda lemah, tetapi tanda profesional yang mampan."},
+  {type:"content", kicker:"10.1 Mengapa", h:"Mengapa jaga diri?", lead:"Membantu murid dalam krisis menjejaskan emosi anda juga. Menjaga diri ialah sebahagian daripada tugas, bukan kemewahan.",
+   pts:["Kenali had anda; jangan ambil lebih daripada yang termampu.","Bekerja secara berpasukan & bergilir-gilir.","Ambil rehat pendek, minum air, & bernafas dengan tenang."],
+   notes:"Galakkan budaya ‘berpasukan’ di sekolah — tiada guru patut memikul kes berat seorang diri."},
+  {type:"content", kicker:"10.2 Strategi", h:"Sebelum, semasa & selepas",
+   cards:[{e:"🤲",t:"Sebelum & semasa",p:"Kenali had, berpasukan, rehat pendek, bernafas tenang",a:1},
+          {e:"🌱",t:"Selepas",p:"Kembali rutin sihat, berbincang dengan rakan/penyelia, dapatkan sokongan jika perlu",a:3}],
+   notes:"Tekankan ‘selepas’: ramai guru terus bekerja tanpa memproses. Berbincang dengan rakan ialah ‘nyahmampat’ yang sihat."},
+  {type:"breath", kicker:"10.2 Alat", h:"Latihan menenangkan — untuk anda",
+   lead:"Teknik yang sama untuk murid, juga berkesan untuk diri anda. Cuba sekarang.",
+   notes:"Buat bersama peserta. Galakkan mereka guna teknik ini sendiri selepas hari yang berat."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 10", h:"Tiga perkara utama",
+   items:["Penjagaan diri ialah sebahagian tugas, bukan kemewahan.","Berpasukan, berehat, & kembali kepada rutin sihat.","Perhati tanda keletihan emosi sendiri; dapatkan sokongan."],
+   notes:"Sambung ke Unit 11: ‘Kini kita tahu kandungannya — bagaimana menyusunnya menjadi sebuah bengkel yang berkesan?’"},
+]},
+
+{ no:11, em:"🗓️", title:"Struktur Bengkel", sub:"Agenda & kaedah", slides:[
+  {type:"title", em:"🗓️", kicker:"Unit 11", h:"Cadangan Struktur Bengkel",
+   meta:["⏱️ ~20 minit","🎯 Untuk fasilitator"], notes:"Unit ‘train-the-trainer’ tulen — untuk peserta yang akan menyampaikan modul ini kepada guru lain. Kongsi pengalaman & fleksibiliti menyesuaikan ikut masa yang ada."},
+  {type:"objective", kicker:"Objektif Unit 11", h:"Di akhir unit ini, peserta dapat…",
+   items:["Merancang agenda bengkel PFA","Memilih kaedah pembelajaran berkesan","Mengaplikasi tip fasilitator"],
+   notes:"Galakkan peserta menyesuaikan agenda ikut konteks sekolah/PPD mereka."},
+  {type:"content", kicker:"11.1 Agenda", h:"Aliran cadangan sehari",
+   pts:["Konsep, prinsip & etika (Unit 1–2).","Model 3L & reaksi ikut umur (Unit 4–5).","Kemahiran komunikasi & kes khas (Unit 6–8).","Simulasi senario & laluan rujukan (Unit 9 & 12).","Refleksi & penilaian penutup."],
+   notes:"Boleh diperluas kepada dua hari dengan menambah masa simulasi. Sisipkan rehat & solat mengikut waktu setempat."},
+  {type:"content", kicker:"11.2 Kaedah", h:"Kaedah pembelajaran berkesan",
+   cards:[{e:"🎭",t:"Main peranan",p:"Berpasangan: murid, pemberi PFA, pemerhati",a:1},
+          {e:"🧩",t:"Kajian kes",p:"Senario berkumpulan & perbincangan",a:2},
+          {e:"👁️",t:"Demonstrasi",p:"Fasilitator tunjuk, peserta latih tubi",a:3},
+          {e:"🪞",t:"Refleksi",p:"Maklum balas rakan selepas setiap simulasi",a:4}],
+   notes:"Pegang prinsip: praktik > kuliah. Kemahiran PFA hanya melekat melalui latihan, bukan mendengar."},
+  {type:"content", kicker:"11.3 Tip", h:"Tip untuk fasilitator",
+   pts:["Wujudkan ruang selamat & sulit untuk berkongsi.","Banyakkan praktik berbanding kuliah.","Hormati emosi peserta — topik ini boleh menyentuh pengalaman peribadi.","Sediakan maklumat talian bantuan untuk peserta sendiri."],
+   notes:"Ingat: dalam mana-mana kumpulan guru, mungkin ada yang pernah mengalami krisis sendiri. Jaga keselamatan emosi mereka."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 11", h:"Tiga perkara utama",
+   items:["Rancang agenda mengikut aliran unit modul.","Utamakan praktik: main peranan, kajian kes, refleksi.","Jaga keselamatan emosi peserta sepanjang bengkel."],
+   notes:"Sambung ke Unit 12: ‘Akhir sekali — mari kita praktik semuanya melalui senario sebenar.’"},
+]},
+
+{ no:12, em:"🎭", title:"Senario Latihan", sub:"Main peranan", slides:[
+  {type:"title", em:"🎭", kicker:"Unit 12", h:"Senario Latihan untuk Bengkel",
+   meta:["⏱️ ~40 minit","🎯 Aplikasi menyeluruh"], notes:"Unit puncak — semua kemahiran digabungkan. Bahagikan peserta berkumpulan tiga: ‘murid’, pemberi PFA, & pemerhati. Setiap senario: cuba dulu, kemudian dedah panduan, kemudian maklum balas."},
+  {type:"objective", kicker:"Objektif Unit 12", h:"Di akhir unit ini, peserta dapat…",
+   items:["Mengaplikasi keseluruhan kemahiran PFA","Berlatih melalui main peranan","Memberi & menerima maklum balas membina"],
+   notes:"Galakkan peserta gilir peranan supaya semua dapat merasai setiap sudut."},
+  {type:"scenario", kicker:"12.1 Senario", tag:"Sekolah Rendah", h:"Kehilangan rakan sekelas",
+   sit:"Murid Tahun 4 meninggal akibat kemalangan. Keesokan hari, beberapa rakan termenung, seorang menangis, seorang bertanya berulang ‘Bila dia balik?’",
+   btn:"Lihat panduan",
+   guide:[["Lihat",["Tinjau emosi seluruh kelas; kenal pasti yang paling terkesan"]],
+          ["Dengar",["Guna ayat ringkas & jujur tentang kematian; benarkan soalan"]],
+          ["Hubung",["Maklumkan GBK & ibu bapa; rujuk murid yang sangat tertekan"]]],
+   notes:"Cabaran: menerangkan kematian kepada kanak-kanak. Minta ‘guru’ cuba 2 ayat mudah & jujur sebelum dedah panduan."},
+  {type:"scenario", kicker:"12.2 Senario", tag:"Campuran", h:"Selepas banjir",
+   sit:"Sekolah dibuka semula selepas banjir besar. Ramai murid kehilangan rumah. Murid Tingkatan 2 enggan masuk kelas & duduk berseorangan di koridor.",
+   btn:"Lihat panduan",
+   guide:[["Lihat",["Kenal pasti keperluan asas (pakaian, makanan, keselamatan)"]],
+          ["Dengar",["Dekati tanpa memaksa; duduk bersama dengan tenang"]],
+          ["Hubung",["Sambung dengan bantuan kebajikan & maklumat pemulihan"]]],
+   notes:"Tekankan keperluan asas DAHULU sebelum sokongan emosi. Murid lapar/sejuk tak dapat memproses perbualan."},
+  {type:"scenario", kicker:"12.3 Senario", tag:"Sekolah Menengah", h:"Mangsa buli",
+   sit:"Murid Tingkatan 1 ditemui menangis di tandas selepas dibuli berterusan. Dia berkata tidak mahu ke sekolah lagi.",
+   btn:"Lihat panduan",
+   guide:[["Dengar",["Tenangkan & beri rasa selamat; dengar tanpa menghukum"]],
+          ["Katakan / Jangan",["Katakan: ‘Bukan salah awak. Saya akan bantu.’","Jangan: ‘Buat tak tahu sajalah.’"]],
+          ["Hubung",["Laporkan ikut prosedur buli; libatkan GBK & pastikan keselamatan"]]],
+   notes:"Gabungkan kemahiran komunikasi (Unit 6) & laluan rujukan (Unit 9). Tegaskan keselamatan susulan murid."},
+  {type:"scenario", kicker:"12.4 Senario", tag:"Sekolah Rendah", h:"Menyaksikan kemalangan",
+   sit:"Semasa rehat, seorang murid Tahun 5 terjatuh & tercedera teruk. Rakan-rakan yang menyaksikannya kelihatan terkejut & ketakutan.",
+   btn:"Lihat panduan",
+   guide:[["Lihat",["Keperluan perubatan murid cedera didahulukan","Kenal pasti rakan yang menyaksikan & terkejut"]],
+          ["Dengar",["Bawa mereka ke tempat tenang; sahkan perasaan takut"]],
+          ["Hubung",["Beri maklumat tepat & menenangkan; maklumkan ibu bapa jika perlu"]]],
+   notes:"Ingatkan: saksi krisis juga memerlukan PFA, bukan hanya mangsa langsung."},
+  {type:"takeaway", kicker:"Bawa Pulang · Unit 12", h:"Penutup modul",
+   items:["Setiap krisis: kembali kepada SEDIA → Lihat → Dengar → Hubung.","Sesuaikan ikut umur & jenis situasi.","Latih tubi & maklum balas mengukuhkan kemahiran.","Anda kini sedia menjadi barisan pertama PFA di sekolah. 🌟"],
+   notes:"Tutup keseluruhan modul dengan ucapan penghargaan. Minta setiap peserta nyatakan SATU perkara yang mereka akan amalkan. Ingatkan tentang penjagaan diri (Unit 10)."},
+]},
+];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+let UNIT=null, IDX=0, breathTimer=null;
+const $=(id)=>document.getElementById(id);
+const stage=$("stage"), home=$("home"), controls=$("controls"), counter=$("counter"),
+      notes=$("notes"), notesBtn=$("notesBtn"), fill=$("fill");
+
+function slidesOf(u){return u.slides||[];}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const done=DECK.filter(u=>!u.placeholder).length;
+  const cards=DECK.map((u,i)=>{
+    if(u.placeholder){
+      return `<div class="ucard soon"><div class="top"><span class="ue">${u.em}</span><span class="soonbadge">Segera</span></div>
+        <h3>${u.title}</h3><p>${u.sub}</p><div class="foot"><span>Unit ${u.no}</span></div></div>`;
+    }
+    return `<button class="ucard" data-unit="${i}"><div class="top"><span class="ue">${u.em}</span><span class="uno">${u.no}</span></div>
+      <h3>${u.title}</h3><p>${u.sub}</p><div class="foot"><span>${slidesOf(u).length} slaid</span><span>Mula ›</span></div></button>`;
+  }).join("");
+  home.innerHTML=`<div class="home-inner">
+    <div class="hero"><div class="eyebrow">Modul Latihan · Train-the-Trainer</div>
+      <h1>Slaid Latihan Psychological First Aid</h1>
+      <p>Panduan interaktif untuk melatih guru & fasilitator memberi bantuan psikologi awal kepada murid sekolah.</p>
+      <div class="htags"><span>🧑‍🏫 Untuk guru</span><span>🎛️ Interaktif</span><span>🗒️ Ada nota penyampai</span><span>🌙 Mod dewan</span></div>
+    </div>
+    <div class="sec-label">📚 Unit Modul <span style="font-weight:500;font-size:.9rem;color:var(--muted)">· ${done} unit · modul lengkap</span></div>
+    <div class="ugrid">${cards}</div>
+    <p style="text-align:center;color:var(--faint);font-size:.84rem;margin-top:34px">Dibina oleh Cikgu Shahril · JPN Kedah &nbsp;·&nbsp; Tekan <span class="kbd">←</span> <span class="kbd">→</span> navigasi · <span class="kbd">N</span> nota · <span class="kbd">D</span> gelap · <span class="kbd">F</span> skrin penuh</p>
+  </div>`;
+  home.querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>openUnit(+b.dataset.unit));
+}
+
+function openUnit(i){UNIT=DECK[i];IDX=0;home.classList.add("hidden");stage.classList.remove("hidden");
+  controls.classList.remove("hidden");counter.classList.remove("hidden");notesBtn.classList.remove("hidden");render();}
+function goHome(){UNIT=null;stopBreath();notes.classList.remove("show");notesBtn.classList.remove("on");
+  stage.classList.add("hidden");controls.classList.add("hidden");counter.classList.add("hidden");notesBtn.classList.add("hidden");
+  home.classList.remove("hidden");$("barTitle").childNodes[0].nodeValue="Slaid Latihan PFA";}
+
+/* ---------- RENDER SLIDE ---------- */
+function render(){
+  stopBreath();
+  const slides=slidesOf(UNIT), s=slides[IDX];
+  $("barTitle").childNodes[0].nodeValue="Unit "+UNIT.no+" · "+UNIT.title;
+  counter.textContent=(IDX+1)+" / "+slides.length;
+  fill.style.width=((IDX+1)/slides.length*100)+"%";
+  $("prevBtn").disabled=(IDX===0);
+  stage.innerHTML=`<div class="slide s-${s.type}">${R[s.type]?R[s.type](s):""}</div>`;
+  stage.scrollTop=0;
+  $("notesContent").innerHTML=s.notes||"<i style='color:var(--faint)'>Tiada nota untuk slaid ini.</i>";
+  attach(s);
+}
+function next(){const n=slidesOf(UNIT).length;if(IDX<n-1){IDX++;render();}else{goHome();}}
+function prev(){if(IDX>0){IDX--;render();}}
+
+/* ---------- SLIDE RENDERERS ---------- */
+const R={};
+const kick=(s)=>s.kicker?`<span class="kicker">${s.kicker}</span>`:"";
+
+R.title=(s)=>`<div class="s-title"><div class="em">${s.em||""}</div>${kick(s)}<h1>${s.h}</h1>
+  <div class="meta">${(s.meta||[]).map(m=>`<span class="chip">${m}</span>`).join("")}</div></div>`;
+
+R.objective=(s)=>`${kick(s)}<h2>${s.h}</h2>
+  <div class="obj-list">${s.items.map((it,i)=>`<div class="obj"><span class="n">${i+1}</span><p>${it}</p></div>`).join("")}</div>`;
+
+R.content=(s)=>{
+  let body="";
+  if(s.cards){const cls=s.cards.length===4?"c2":(s.cards.length===2?"c2":"c3");
+    body=`<div class="cards ${cls}">${s.cards.map(c=>`<div class="card accent-${c.a||1}"><span class="ce">${c.e}</span><h3>${c.t}</h3><p>${c.p}</p></div>`).join("")}</div>`;}
+  else if(s.pts){body=`<ul class="pts">${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul>`;}
+  return `${kick(s)}<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:""}${body}`;
+};
+
+R.reveal=(s)=>`${kick(s)}<h2>${s.h}</h2>
+  <div class="reveal-q"><div class="qq">${s.q}</div>
+  <button class="btn" data-reveal>${s.btn||"Dedah jawapan"} ↓</button>
+  <div class="reveal-ans" id="revAns"><div class="box"><p>${s.ans}</p></div></div></div>`;
+
+R.threeL=(s)=>{
+  const L=[{e:"👀",t:"LIHAT",sub:"Nilai keadaan",items:["Adakah keadaan selamat?","Siapa ada keperluan mendesak?","Siapa paling tertekan — termasuk yang diam?"]},
+           {e:"👂",t:"DENGAR",sub:"Dekati & tenangkan",items:["Perkenalkan diri, dapatkan kebenaran","Penuhi keperluan asas","Dengar tanpa memaksa; sahkan perasaan"]},
+           {e:"🔗",t:"HUBUNG",sub:"Sambung sokongan",items:["Selesaikan keperluan segera","Beri maklumat tepat & sesuai umur","Sambung dengan orang dipercayai; rujuk"]}];
+  return `${kick(s)}<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:""}
+    <div class="threeL">${L.map((l,i)=>`<button class="lcard" data-l="${i}"><span class="le">${l.e}</span><h3>${l.t}</h3><span class="sub">${l.sub}</span></button>`).join("")}</div>
+    <div class="lpanel empty" id="lpanel">Tekan mana-mana langkah di atas untuk lihat butirannya…</div>
+    <span id="lData" class="hidden" data-json='${JSON.stringify(L).replace(/'/g,"&#39;")}'></span>`;
+};
+
+R.sort=(s)=>`${kick(s)}<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:""}
+  <div class="sort-items">${s.items.map((it,i)=>`<div class="sortrow" data-i="${i}" data-say="${it.say}">
+    <span class="txt">${it.t}</span>
+    <span class="opts"><button class="sbtn say" data-c="1">✅ Membantu</button><button class="sbtn dont" data-c="0">⛔ Memudaratkan</button></span>
+    <span class="fb">${it.fb}</span></div>`).join("")}</div>`;
+
+R.quiz=(s)=>`${kick(s)}<h2 style="font-size:clamp(1.3rem,2.4vw,1.8rem)">${s.h||"Semak pengetahuan"}</h2>
+  <div class="quiz"><div class="qn">${s.qn}</div>
+  ${s.opts.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join("")}
+  <div class="qfb" id="qfb">${s.fb}</div></div>`;
+
+R.scenario=(s)=>`${kick(s)}<h2>${s.h}</h2>
+  <div class="scn"><span class="tag">${s.tag||"Senario"}</span><p class="sit">${s.sit}</p>
+  <button class="btn ghost" data-guide style="margin-top:14px">${s.btn||"Lihat panduan"} ↓</button>
+  <div class="guide" id="guide">${s.guide.map(g=>`<h4>${g[0]}</h4><ul>${g[1].map(x=>`<li>${x}</li>`).join("")}</ul>`).join("")}</div></div>`;
+
+R.breath=(s)=>`${kick(s)}<h2>${s.h}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:""}
+  <div class="breath"><div class="bstage"><div class="bring"></div><div class="bcircle exhale" id="bc"></div></div>
+  <div class="bword" id="bw">Sedia?</div><div class="bcount" id="bcn"></div>
+  <button class="btn" id="bstart">▶ Mula bernafas</button></div>`;
+
+R.takeaway=(s)=>`<div class="wrap-t">${kick(s)}<h2>${s.h}</h2>
+  <ul>${s.items.map(it=>`<li>${it}</li>`).join("")}</ul></div>`;
+
+R.placeholder=()=>`<div class="ph"><div class="pe">🚧</div><h2>Unit ini akan dibina</h2>
+  <p class="lead" style="margin-left:auto;margin-right:auto">Ini template contoh — Unit 1 hingga 4 telah lengkap. Selepas Cikgu luluskan rentak & gaya, unit selebihnya akan diisi mengikut struktur yang sama.</p>
+  <span class="badge">Akan datang</span></div>`;
+
+/* ---------- ATTACH INTERACTIONS ---------- */
+function attach(s){
+  if(s.type==="reveal"){const b=stage.querySelector("[data-reveal]");b.onclick=()=>{$("revAns").classList.add("show");b.style.display="none";};}
+  if(s.type==="threeL"){
+    const L=JSON.parse(stage.querySelector("#lData").dataset.json);const panel=$("lpanel");
+    stage.querySelectorAll("[data-l]").forEach(c=>c.onclick=()=>{
+      stage.querySelectorAll(".lcard").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");
+      const l=L[c.dataset.l];panel.classList.remove("empty");
+      panel.innerHTML=`<h3 style="font-family:var(--display);color:var(--primary-dk);margin-bottom:8px">${l.e} ${l.t}</h3><ul>${l.items.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+    });
+  }
+  if(s.type==="sort"){
+    stage.querySelectorAll(".sortrow").forEach(row=>{
+      row.querySelectorAll(".sbtn").forEach(btn=>btn.onclick=()=>{
+        if(row.classList.contains("done"))return;
+        const chose=btn.dataset.c==="1";const correct=(row.dataset.say==="true");
+        row.classList.add("done");btn.classList.add("chosen");
+        row.classList.add(chose===correct?"correct":"wrong");
+      });
+    });
+  }
+  if(s.type==="quiz"){
+    const fb=$("qfb");const opts=stage.querySelectorAll(".opt");
+    opts.forEach(o=>o.onclick=()=>{
+      if([...opts].some(x=>x.disabled))return;
+      opts.forEach(x=>{x.disabled=true;if(+x.dataset.o===s.a)x.classList.add("correct");});
+      if(+o.dataset.o!==s.a)o.classList.add("wrong");
+      fb.classList.add("show");
+    });
+  }
+  if(s.type==="scenario"){const b=stage.querySelector("[data-guide]");b.onclick=()=>{$("guide").classList.add("show");b.style.display="none";};}
+  if(s.type==="breath")initBreath();
+}
+
+/* ---------- BREATHING ---------- */
+function stopBreath(){if(breathTimer){clearInterval(breathTimer);breathTimer=null;}}
+function initBreath(){
+  const c=$("bc"),w=$("bw"),cn=$("bcn"),start=$("bstart");
+  const phases=[{t:"Tarik nafas…",d:4,c:"inhale"},{t:"Tahan…",d:4,c:"inhale"},{t:"Hembus perlahan…",d:6,c:"exhale"}];
+  let pi=0,left=0,running=false;
+  function step(){const p=phases[pi];w.textContent=p.t;c.classList.remove("inhale","exhale");
+    c.style.transitionDuration=p.d+"s";void c.offsetWidth;c.classList.add(p.c);left=p.d;cn.textContent=left;
+    breathTimer=setInterval(()=>{left--;if(left<=0){clearInterval(breathTimer);pi=(pi+1)%phases.length;step();}else cn.textContent=left;},1000);}
+  start.onclick=()=>{if(running){stopBreath();running=false;start.textContent="▶ Mula bernafas";w.textContent="Berhenti 🌿";cn.textContent="";c.classList.remove("inhale");c.classList.add("exhale");return;}
+    running=true;start.textContent="■ Berhenti";pi=0;step();};
+}
+
+/* ---------- CONTROLS ---------- */
+$("nextBtn").onclick=next; $("prevBtn").onclick=prev;
+$("homeBtn").onclick=goHome;
+notesBtn.onclick=()=>{notes.classList.toggle("show");notesBtn.classList.toggle("on");};
+$("themeBtn").onclick=()=>{const d=document.body.getAttribute("data-theme")==="dark";
+  document.body.setAttribute("data-theme",d?"light":"dark");$("themeBtn").textContent=d?"🌙":"☀️";$("themeBtn").classList.toggle("on",!d);};
+$("fsBtn").onclick=()=>{if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+  else{document.exitFullscreen&&document.exitFullscreen();}};
+
+document.addEventListener("keydown",(e)=>{
+  if(UNIT===null){return;}
+  if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();next();}
+  else if(e.key==="ArrowLeft"){prev();}
+  else if(e.key.toLowerCase()==="n"){notesBtn.click();}
+  else if(e.key.toLowerCase()==="d"){$("themeBtn").click();}
+  else if(e.key.toLowerCase()==="f"){$("fsBtn").click();}
+  else if(e.key==="Escape"){goHome();}
+});
+/* touch swipe */
+let tx=0,ty=0;
+stage.addEventListener("touchstart",(e)=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
+stage.addEventListener("touchend",(e)=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev();}},{passive:true});
+
+renderHome();
+</script>
+</body>
+</html>
